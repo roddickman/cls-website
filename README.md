@@ -9,4 +9,4 @@ Netlify environment variables: `RESEND_API_KEY`, `NOTIFY_TO`, and later
 `MAIL_FROM` once the domain is verified in Resend.
 
 To make Netlify pick up changed environment variables (set under Keys and secrets), push any commit to
-`main` (or redeploy from Netlify), then publish the new version if it waits..
+`main` (or redeploy from Netlify), then publish the new version if it waits.
