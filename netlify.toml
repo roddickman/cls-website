@@ -1,0 +1,6 @@
+# Settings for deploying from GitHub.
+# The website pages live in "site"; the email sender lives in "netlify/functions".
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+  command = ""

@@ -1,0 +1,30 @@
+#!/bin/sh
+# Downloads the business's own photos and logos from Squarespace into ./images
+# Run this BEFORE cancelling Squarespace.
+set -e
+cd "$(dirname "$0")"
+mkdir -p images
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/8fb1da23-7483-46da-b3d1-0656267156dd/hero.jpg?format=1500w" -o "images/hero.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/2d2942dd-cd2c-4c8d-a823-992fd57c82a1/heropng.jpg?format=1500w" -o "images/hero-alt.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/aae0cae9-1769-47c3-846c-480c8b4aa756/CLS+Logo+Square.jpg?format=1500w" -o "images/logo-square.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/d9ed26e6-e2a4-48ba-ad4b-1a75b2f50768/87cfe5be-6317-4e37-8e6d-1d023682e4e3.png?format=1500w" -o "images/logo-white.png"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/2f11ed1a-34b7-4e92-9ec1-9928e0fd0e4b/87cfe5be-6317-4e37-8e6d-1d023682e4e3.jpg?format=1500w" -o "images/logo-alt.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/5a4cbbf2-2aba-4501-9dfe-1a7faee4c5fa/5ca2d8d7-030e-49dc-8a32-ff3cbb843beb.png?format=1500w" -o "images/pattern.png"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/51359cbc-6a97-4178-96f5-76b641018c9d/front-door-lock-repair.jpg?format=1500w" -o "images/front-door-lock-repair.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/3317cd55-c802-4d26-8a97-df3c203559f6/lock-change.webp?format=1500w" -o "images/lock-change.webp"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/dba278ee-b2b1-4cc7-bb7b-95e70294e42e/safes.webp?format=1500w" -o "images/safes.webp"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/5c1d5c78-70ad-4ecd-b541-7e8befc818a1/safe+installation.jpg?format=1500w" -o "images/safe-installation.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/31025013-008b-4a03-bf22-4df4b7516c4b/keys.jpg?format=1500w" -o "images/keys.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/85fe7f3a-4ed6-4609-949e-3d30310ee847/yale-smart-lock.jpg?format=1500w" -o "images/yale-smart-lock.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/1778083278805-PL9WCGJP99G56WS0MR60/unsplash-image-7tkDoo2L_Eg.jpg?format=1500w" -o "images/lockout.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/b68a850d-949a-4eb2-a2c3-5a2c638147b0/filip-szalbot-PxiAc1aElFQ-unsplash2.jpg?format=1500w" -o "images/padlock-keys.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/1778457322226-42RMUJHDR5XJ0D62EHKL/unsplash-image-PxiAc1aElFQ.jpg?format=1500w" -o "images/master-keys.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/43191755-c89b-47ed-b48b-3426645935d0/garage+door+lock+repair.png?format=1500w" -o "images/garage-door-lock-repair.png"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/946eb7e7-7d5d-4728-8145-b14d984ba010/key-extraction.jpg?format=1500w" -o "images/key-extraction.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/9aabe39d-6d0a-4da0-84d2-518a8f44ab25/broken-key.webp?format=1500w" -o "images/broken-key.webp"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/b19880e0-b7e9-443d-b21e-801b152b3b1c/upvc-door-locks.webp?format=1500w" -o "images/upvc-door-locks.webp"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/e11d97a6-a2f9-4b63-8800-8c7ab03cad95/key-safe.png?format=1500w" -o "images/key-safe.png"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/40949849-057e-4ccf-ac89-dc579fbc70a1/safe+opening+services.png?format=1500w" -o "images/safe-opening.png"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/d4c646b3-9ea6-44b6-b698-fc009e6dc5eb/bs3621+stamp?format=1500w" -o "images/bs3621-stamp.jpg"
+curl -fsSL "https://images.squarespace-cdn.com/content/v1/69fa00d9aed98c311a52486c/2f2b840f-7a2b-4bc3-82e1-543b937cec7c/checked.png?format=1500w" -o "images/checked.png"
+echo "Done: $(ls images | wc -l) images"
