@@ -79,10 +79,7 @@ export function buildEnquiryEmail(fields) {
     <tr><td align="center" style="padding:24px 12px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid ${LINE};">
         <tr><td style="height:6px;background:${BRAND};line-height:6px;font-size:0;">&nbsp;</td></tr>
-        <tr><td style="padding:24px 28px 8px;">
-          <img src="cid:cls-logo" width="240" height="35" alt="Cotswolds Lock &amp; Safe" style="display:block;border:0;width:240px;height:auto;font-size:20px;font-weight:700;color:${INK};">
-        </td></tr>
-        <tr><td style="padding:16px 28px 4px;">
+        <tr><td style="padding:24px 28px 4px;">
           <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:${BRAND};text-transform:uppercase;letter-spacing:.08em;">New website enquiry</p>
           <h1 style="margin:0;font-size:24px;line-height:1.25;color:${INK};">${esc(name)} has asked for a quote</h1>
           ${when ? `<p style="margin:6px 0 0;font-size:14px;color:${SOFT};">${esc(when)}</p>` : ""}
@@ -98,12 +95,11 @@ export function buildEnquiryEmail(fields) {
           <p style="margin:0 0 8px;font-size:13px;font-weight:700;color:${SOFT};text-transform:uppercase;letter-spacing:.06em;">Message</p>
           <div style="background:${BG};border-left:4px solid ${BRAND};border-radius:6px;padding:14px 16px;font-size:16px;line-height:1.5;color:${INK};white-space:pre-wrap;">${esc(message) || "<em>No message</em>"}</div>
         </td></tr>
-        <tr><td style="padding:22px 28px 6px;">
+        <tr><td style="padding:22px 28px 18px;">
           <table role="presentation" cellpadding="0" cellspacing="0"><tr>${
             btn(replyUrl, `Reply to ${first}`, true)}${
             btn(mapUrl, "Show on map", false)}
           </tr></table>
-          <p style="margin:6px 0 0;font-size:13px;color:${SOFT};">Or just press Reply: it goes straight to ${esc(first)}.</p>
         </td></tr>
         <tr><td style="padding:22px 28px;border-top:1px solid ${LINE};background:${INK};color:#cfcfcf;font-size:13px;line-height:1.5;">
           <strong style="color:#ffffff;">Cotswolds Lock &amp; Safe</strong> &middot; ${PHONE}<br>

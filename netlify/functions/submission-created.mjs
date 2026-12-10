@@ -14,7 +14,6 @@
 // Netlify before this runs, so a problem here never loses an enquiry.
 
 import { buildEnquiryEmail, isEmail } from "../email/template.mjs";
-import { LOGO_PNG_BASE64 } from "../email/logo.mjs";
 
 const TEST_FROM = "Cotswolds Lock & Safe <onboarding@resend.dev>";
 
@@ -54,12 +53,6 @@ export default async (req) => {
     subject: email.subject,
     html: email.html,
     text: email.text,
-    attachments: [{
-      content: LOGO_PNG_BASE64,
-      filename: "logo.png",
-      content_type: "image/png",
-      content_id: "cls-logo",
-    }],
   };
   const customer = String(data.email || "").trim();
   if (isEmail(customer)) body.reply_to = customer;
