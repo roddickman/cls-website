@@ -226,6 +226,9 @@ def mobile_quote(d, inline=False):
     f = quote_form(d, sfx="m")
     return f'<div class="mobq" id="quote-m">{f}</div>' if inline else f'<section class="band mobq" id="quote-m"><div class="wrap">{f}</div></section>'
 
+SHOW_CK = False  # tracking and cookie banner removed for now (James, 16 Dec); set to bool(GA_ID or ADS_ID) to bring back
+CKLINK = '<a href="#" class="cksettings">Cookie settings</a>' if SHOW_CK else ""
+
 def footer(d):
     svc = "".join(f'<li><a href="{href(s, d)}">{SVC[s][1]}</a></li>' for s in FOOTER_SERVICES)
     areas = "".join(f'<li><a href="{href(TOWN_PAGES[k], d)}">{k} locksmith</a></li>' for k in FOOTER_TOWNS)
@@ -235,7 +238,7 @@ def footer(d):
 <div><h3>Contact us</h3><ul><li>Call: <a href="tel:{TEL}">{PHONE}</a></li><li>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{reviews_link("frev")}</li></ul></div>
 <div><h3>Our services</h3><ul>{svc}<li><a href="{href("services", d)}">View all services</a></li></ul></div>
 <div><h3>Areas</h3><ul>{areas}<li><a href="{href("locations", d)}">All locations</a></li></ul></div>
-</div><div class="wrap legal"><span>&copy; 2026 Cotswolds Lock and Safe. All rights reserved.</span><span class="llinks"><a href="{href("privacy", d)}">Privacy &amp; cookies</a><a href="#" class="cksettings">Cookie settings</a></span></div></footer>'''
+</div><div class="wrap legal"><span>&copy; 2026 Cotswolds Lock and Safe. All rights reserved.</span><span class="llinks"><a href="{href("privacy", d)}">Privacy &amp; cookies</a>{CKLINK}</span></div></footer>'''
 
 LD = {"@type": "Locksmith", "@id": SITE + "/#business", "name": "Cotswolds Lock and Safe",
       "url": SITE + "/", "telephone": "+44" + TEL[1:], "email": EMAIL,
@@ -270,14 +273,15 @@ def tag_scripts():
 
 def cookie_banner(d):
     return f'''<div class="ckb" id="ckb" role="dialog" aria-live="polite" aria-label="Cookie preferences" hidden><div class="ckin">
-<p><strong>Cookies on this site.</strong> We'd like to use analytics cookies to see how people use our website and to measure our adverts, so we can improve them. They're only set if you accept. <a href="{href("privacy", d)}">Privacy &amp; cookies</a></p>
-<div class="ckbtns"><button type="button" class="btn call" data-ck="granted">Accept cookies</button><button type="button" class="btn dark" data-ck="denied">Reject cookies</button></div></div></div>'''
+<p><span class="ckl"><strong>Cookies on this site.</strong> We'd like to use analytics cookies to see how people use our website and to measure our adverts, so we can improve them. They're only set if you accept. </span><span class="cks">We'd like to use optional analytics cookies. </span><a href="{href("privacy", d)}">Privacy &amp; cookies</a></p>
+<div class="ckbtns"><button type="button" class="btn call" data-ck="granted">Accept<span class="ckl"> cookies</span></button><button type="button" class="btn dark" data-ck="denied">Reject<span class="ckl"> cookies</span></button></div></div></div>'''
 
 CONSENT_JS = """<script>{const b=document.getElementById('ckb');let c=null;try{c=localStorage.getItem('cls-consent')}catch(e){}
 const show=()=>{b.hidden=false};if(!c)show();
 b.querySelectorAll('[data-ck]').forEach(x=>x.addEventListener('click',()=>{const v=x.dataset.ck;try{localStorage.setItem('cls-consent',v)}catch(e){}
 gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});b.hidden=true}));
 document.querySelectorAll('.cksettings').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show();b.querySelector('button').focus()}))}</script>"""
+
 
 def page(path, title, meta, body, active="", ld=None, crumbs=None, noindex=False):
     d = path.count("/")
@@ -298,10 +302,10 @@ def page(path, title, meta, body, active="", ld=None, crumbs=None, noindex=False
 <meta name="theme-color" content="#f8a11b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{CONSENT_HEAD}{tag_scripts()}
+{(CONSENT_HEAD + tag_scripts()) if SHOW_CK else ""}
 <style>{CSS}</style>{ldj}</head><body>
 {header(d, active)}<main id="main">{body}</main>{footer(d)}
-{cookie_banner(d)}{IMGJS}{SCRIPT.replace("PREVIEW", "true" if PREVIEW else "false").replace("DONE", json.dumps(DONE_HTML))}{CONSENT_JS}
+{cookie_banner(d) if SHOW_CK else ""}{IMGJS}{SCRIPT.replace("PREVIEW", "true" if PREVIEW else "false").replace("DONE", json.dumps(DONE_HTML))}{CONSENT_JS if SHOW_CK else ""}
 </body></html>'''
     fp = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -936,10 +940,7 @@ body = f'''<section class="phead"><div class="wrap"><nav class="crumbs" aria-lab
 <p>When you call or email us, we keep the details you give us so we can deal with your enquiry and any work we carry out.</p>
 <p>We don't sell your information or share it with anyone for their own marketing.</p>
 <h2>How long we keep it</h2><p>We keep enquiries and job records only as long as we need them to deal with your enquiry, carry out the work and meet our legal and accounting obligations.</p>
-<h2>Cookies</h2><p>Cookies are small files a website stores on your device. We use:</p>
-<ul><li><strong>Analytics and advertising cookies (only if you accept).</strong> We use Google Analytics to see how people find and use our website, and Google Ads to measure how well our adverts work. These cookies are only set if you click "Accept cookies". If you reject them, they aren't used.</li>
-<li><strong>Your cookie choice.</strong> We store your accept or reject choice in your browser so we don't ask you on every page. This is needed for the site to remember your preference.</li></ul>
-<p>You can change your choice at any time using the <a href="#" class="cksettings">cookie settings</a> link, which is also in the footer of every page. You can also delete cookies in your browser settings.</p>
+<h2>Cookies</h2><p>Cookies are small files a website stores on your device. This website doesn't use any tracking, analytics or advertising cookies. If we add any in future, we'll update this page and ask for your permission first.</p>
 <h2>Your rights</h2><p>You can ask us for a copy of the information we hold about you, and ask us to correct or delete it. Contact us using the details above. If you're unhappy with how we've handled your information, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
 <p class="pmeta">Last updated: December 2026</p>
 </div></div></section>'''

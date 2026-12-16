@@ -1653,3 +1653,6 @@ main .band.moreposts{padding:40px 0}
 .ab3img .logoph{background:#fff}.ab3img .logoph img{object-fit:contain;padding:6%;background:#fff}
 .whero .btn.call{text-transform:none;letter-spacing:0}
 @media(max-width:560px){.tb .menu{font-size:0;gap:0;width:44px;padding:0;justify-content:center;flex:none}.tb .menu span{width:18px}.tb2 .brand{flex:0 1 auto;min-width:0}.tb2 .brand img{max-width:100%;height:auto;max-height:30px}.tb2 .tcall{flex:none}}
+.ckin .cks{display:none}
+@media(max-width:560px){.ckb{padding:8px}.ckin{flex-wrap:nowrap;gap:10px;padding:10px 12px;border-top-width:3px;border-radius:8px}.ckin p{flex:1 1 auto;font-size:12.5px;line-height:1.4}.ckin .ckl{display:none}.ckin .cks{display:inline}.ckbtns{width:auto;flex:none;flex-direction:column;gap:6px}.ckbtns .btn{min-height:34px;padding:6px 14px;font-size:13.5px}}
+@media(max-width:400px){.whero .hbtns .btn.call.hcall{padding:0 14px;gap:10px;font-size:17px;white-space:nowrap}}
