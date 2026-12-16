@@ -1656,3 +1656,4 @@ main .band.moreposts{padding:40px 0}
 .ckin .cks{display:none}
 @media(max-width:560px){.ckb{padding:8px}.ckin{flex-wrap:nowrap;gap:10px;padding:10px 12px;border-top-width:3px;border-radius:8px}.ckin p{flex:1 1 auto;font-size:12.5px;line-height:1.4}.ckin .ckl{display:none}.ckin .cks{display:inline}.ckbtns{width:auto;flex:none;flex-direction:column;gap:6px}.ckbtns .btn{min-height:34px;padding:6px 14px;font-size:13.5px}}
 @media(max-width:400px){.whero .hbtns .btn.call.hcall{padding:0 14px;gap:10px;font-size:17px;white-space:nowrap}}
+@media(max-width:760px){.sbody .mobq{margin-left:calc(-1*clamp(18px,3vw,40px));margin-right:calc(-1*clamp(18px,3vw,40px))}}
