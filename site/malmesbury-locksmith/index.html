@@ -433,7 +433,7 @@ textarea{resize:vertical;max-width:100%}
 .whero h1{color:#fff;font-size:clamp(38px,5.4vw,68px);line-height:1.02;text-transform:uppercase;letter-spacing:-.01em;margin:0 0 18px}
 .whero .lede{color:#d6d6d6;font-size:clamp(16px,1.3vw,18px);max-width:560px;margin:0 0 26px}
 .whero .btns{display:flex;flex-wrap:wrap;gap:12px}
-.whero .btn.call{font-size:17px;padding:16px 26px;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 8px 24px rgba(248,161,27,.35)}
+.whero .btn.call{font-size:17px;padding:16px 26px;text-transform:uppercase;letter-spacing:.02em}
 .btn.wghost{border:2px solid rgba(255,255,255,.7);color:#fff;background:transparent;padding:14px 24px}
 .btn.wghost:hover{background:#fff;color:#151515}
 .whbadges{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:14px 28px}
@@ -766,62 +766,979 @@ img[src*="cotswold-cottages.jpg"]{object-position:42% 60%}
 .svhero .svpic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.86) 0%,rgba(14,14,14,.9) 60%,rgba(14,14,14,.96) 100%)}
 .svhero .whtext{position:relative;z-index:1}
 }
+
+/* images: soft placeholder while loading, then a gentle fade-in (fi/in set by IMGJS) */
+img.fi{opacity:0}
+img.fi.in{opacity:1;transition:opacity .5s ease}
+.stile .ph img.fi.in{transition:opacity .5s ease,transform .5s ease}
+@media (prefers-reduced-motion:reduce){img.fi.in,.stile .ph img.fi.in{transition:none}}
+/* homepage hero photo nudged right (James, 10 Dec) */
+.whbg img[src*="about-fitting"]{transform:scale(1.12) translateX(5%)}
+/* keep the whole lock in frame on service cards (James, 10 Dec) */
+.ph img[src*="front-door-lock-repair"]{object-position:50% 78%}
+.ph img[src*="key-extraction"]{object-position:50% 8%}
+/* 404 page */
+.nf .wrap{text-align:center}.nf .lede{margin-left:auto;margin-right:auto}
+.nfbtns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}
+.nfhome{font-size:18px;padding:18px 30px}
+#nav a.btn{border-radius:4px;font-weight:700}
+/* lone "not sure" card on the services page fills its row */
+.sgrid>.scall:nth-child(4n+1){grid-column:1/-1}
+.sgrid>.scall:nth-child(4n+1) .btn{width:auto;min-width:280px;align-self:center;margin-left:auto;margin-right:auto}
+.ph img[src*="lockout-yale"]{object-position:50% 42%}
+.ph img[src*="garage-t-handle"]{object-position:50% 60%}
+.ph img[src*="cylinder-fitting"],.svpic img[src*="cylinder-fitting"]{object-position:50% 80%}
+/* quote box: side panel + labelled form */
+.whform.qx{display:grid;grid-template-columns:minmax(230px,.34fr) minmax(0,1fr);padding:0;overflow:hidden}
+.qxside{background:#151515;color:#fff;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:12px}
+.qxk{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:22px;margin:0;color:#fff}
+.qxs{margin:0;color:#cfcfcf;font-size:15px}
+.qxcall{justify-content:center;margin-top:4px}
+.qxcall svg{width:18px;height:18px;fill:currentColor}
+.qxchk{list-style:none;padding:14px 0 0;margin:auto 0 0;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:8px}
+.qxchk li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.qxchk svg{width:16px;height:16px;fill:var(--brand);flex:none}
+.qxmain{padding:clamp(22px,2.6vw,32px)}
+.whform.qx h2{text-transform:none;letter-spacing:-.01em;font-size:clamp(22px,2.2vw,28px);margin:0 0 4px}
+.qxsub{margin:0 0 18px;color:var(--soft);font-size:15px}
+.qform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 14px}
+.qf{display:flex;flex-direction:column;gap:6px}.qfw{grid-column:1/-1}
+.qf label{font-size:14px;font-weight:600;color:#151515}
+.qf input,.qf textarea{width:100%;border:1px solid #d9d9d6;background:#fff;border-radius:6px;padding:12px 14px;font:inherit;font-size:15px;min-height:48px;color:#151515}
+.qf textarea{min-height:96px;resize:vertical}
+.qf input:focus,.qf textarea:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
+.qf textarea::placeholder{color:#9a9a9a}
+.qff{grid-column:1/-1;display:flex;justify-content:flex-end}
+.qff .btn{min-height:50px;padding:0 26px}
+.whform.qx .fdone{padding:10px 0}
+@media(max-width:1000px){.whform.qx{grid-template-columns:minmax(0,1fr)}.qxside{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px}.qxchk{display:none}.qxs{flex:1 1 220px}}
+.whero .qff .btn,.whero .qxcall{text-transform:none;letter-spacing:0;font-size:16px}
+.qxchk{margin:8px 0 0}
+.whform.qx h2{margin-bottom:6px}
+.whform.qx{display:block}
+/* homepage: review strip under hero */
+.rstrip{margin:clamp(-6px,-.5vw,0px) 0 clamp(14px,2vw,22px)}
+.rsin{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;background:#fff;border-radius:6px;padding:14px 22px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.rsin .rstars svg{width:18px;height:18px}
+.rsin p{margin:0;flex:1 1 380px;font-size:15px}
+.rsq{color:var(--soft)}
+.rsin a{font-weight:700;color:var(--door);white-space:nowrap}
+/* homepage: six services + wide all-services card */
+/* homepage: slim why-choose-us strip */
+.wstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;padding:22px clamp(20px,3vw,32px)}
+.wstrip>div{display:flex;align-items:center;gap:12px}
+.wstrip .ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff4e0}
+.wstrip .ico svg{width:22px;height:22px;fill:var(--brand)}
+.wstrip strong{display:block;font-size:15px;line-height:1.3}
+.wstrip small{display:block;font-size:13.5px;color:var(--soft);line-height:1.35}
+@media(max-width:1000px){.wstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wstrip{grid-template-columns:minmax(0,1fr)}}
+/* homepage: full-width orange How we work band */
+.howband{background:var(--brand);padding:clamp(40px,5vw,64px) 0;margin:clamp(14px,2vw,22px) 0}
+.howband .eyebrow{color:#151515;opacity:.75}
+.howband h2{margin-bottom:clamp(20px,2.5vw,30px)}
+.howband .steps4>div{box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.howband .bign{-webkit-text-stroke:2px #151515}
+@media(max-width:760px){.whform.qx{display:none}}
+.bx.wstrip{background:var(--ink);border-color:var(--ink);border-bottom:4px solid var(--brand);box-shadow:none}
+.bx.wstrip strong{color:#fff}
+.bx.wstrip small{color:#c9c9c9}
+.bx.wstrip .ico{background:var(--brand)}
+.bx.wstrip .ico svg{fill:#1a1a1a}
+.revbox .rbig{display:flex;justify-content:center;margin:-4px 0 8px}
+.revsub{text-align:center;color:var(--soft);margin:0 auto 28px;max-width:560px}
+.revbox .rgrid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.revbox .rcard{background:#f6f6f4;box-shadow:none;border:1px solid var(--line)}
+.revbox .rcard::before{color:#f6d9a8}
+.revbox .rcard blockquote.clamp{-webkit-line-clamp:7;min-height:calc(1.6em*7)}
+.revbox .rcard figcaption{margin-top:auto;border-top-color:var(--line)}
+.revbox .rmore[hidden]{display:block;visibility:hidden}
+.revcta{display:flex;justify-content:center;margin-top:28px}
+@media(max-width:1100px){.revbox .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.revbox .rcard blockquote.clamp{-webkit-line-clamp:5;min-height:calc(1.6em*5)}}
+@media(max-width:640px){.revbox .rgrid{grid-template-columns:minmax(0,1fr)}.revbox .rcard blockquote.clamp{min-height:0}}
+.whform.qx .formnote:empty{display:none}
+@media(min-width:761px){.qform .qfw{grid-column:1/3}.qform .qff{grid-column:3;align-items:flex-end}.qform .qff .btn{width:100%;justify-content:center}.qform .qf textarea{min-height:50px;height:50px}}
+@media(min-width:761px) and (max-width:1100px){.qform .qf textarea{height:76px}}
+.formnote:empty{display:none}
+.wsband{padding:clamp(14px,2vw,22px) 0 0}
+.bx.wstrip{border-radius:16px;padding:22px 26px;box-shadow:0 20px 40px rgba(0,0,0,.16)}
+.bx.wstrip .ico svg.st{fill:none;stroke:#151515;width:22px;height:22px}
+.bx.wstrip small{color:#c9c9c9}
+.v4agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border-radius:16px;overflow:hidden;background:#151515}
+.v4aimg{position:relative;min-height:500px}
+.v4aph{position:absolute;inset:0}.v4aph img{width:100%;height:100%;object-fit:cover}
+.v4glass{position:absolute;left:24px;bottom:24px;right:24px;max-width:330px;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;background:rgba(21,21,21,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);color:#fff}
+.v4glass svg{width:34px;height:34px;flex:none;color:var(--brand)}
+.v4glass strong{display:block;font-size:15px}.v4glass small{color:#ddd;font-size:13px}
+.v4atext{padding:clamp(28px,4vw,56px);color:#ddd}
+.v4atext .eyebrow{color:var(--brand)}
+.v4atext h2{color:#fff;font-size:clamp(24px,2.6vw,34px);margin:6px 0 14px}
+.v4atext>p{margin:0 0 22px;color:#c9c9c9}
+.v4ticks{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:16px}
+.v4ticks li{display:flex;gap:14px;align-items:flex-start}
+.v4ticks li>span{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#151515}
+.v4ticks svg{width:20px;height:20px}
+.v4ticks strong{display:block;color:#fff;font-size:15.5px}
+.v4ticks small{color:#bdbdbd;font-size:14px}
+.v4stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.v4stats div{border-left:2px solid var(--brand);padding-left:12px}
+.v4stats b{display:block;font:800 clamp(22px,2.2vw,30px)/1.1 Montserrat,sans-serif;color:var(--brand)}
+.v4stats small{display:block;color:#ccc;font-size:12px;text-transform:uppercase;letter-spacing:.04em;line-height:1.3;margin-top:4px}
+.v4link{display:inline-block;font-weight:700;color:#fff;text-decoration:underline;text-decoration-color:var(--brand);text-decoration-thickness:2px;text-underline-offset:5px}
+.v4link:hover{color:var(--brand)}
+@media(max-width:1100px){.v4stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){.v4agrid{grid-template-columns:minmax(0,1fr)}.v4aimg{min-height:300px}}
+.howbox.revbox{background:#151515;background-image:radial-gradient(circle at 50% 0,rgba(248,161,27,.16),transparent 60%);border-bottom:4px solid var(--brand)}
+.revbox h2.ctr{color:#fff}
+.revbox .eyebrow{color:var(--brand)}
+.revbox .revsub{color:#c9c9c9}
+.revbox .rcard{background:#fff;border-color:transparent;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.revbox .rcard::before{color:#fde3b5}
+.wsband{padding:0 0 clamp(14px,2vw,22px)}
+@media(max-width:760px){.wsband{padding-top:8px;padding-bottom:20px}}
+.revbox .rcard blockquote{min-height:0}
+.revbox .rcard blockquote p{margin:0 0 14px}
+.revc .rvhead{text-align:center;max-width:640px;margin:0 auto clamp(24px,3vw,36px)}
+.revc .rvhead h2{font-size:clamp(28px,3.2vw,40px);margin:4px 0 10px}
+.revc .rvhead p:not(.eyebrow){color:#555;margin:0}
+.rvrule{display:block;width:64px;height:3px;border-radius:3px;background:var(--brand);margin:18px auto 0}
+.rcar{display:flex;align-items:center;gap:14px}
+.rcar .rtrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 12px;flex:1;align-items:stretch}
+.rcar .rtrack::-webkit-scrollbar{display:none}
+.rcar .rcard{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;background:#fff;border-radius:14px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06)}
+.rcar .rcard blockquote.clamp{-webkit-line-clamp:6;min-height:calc(1.6em*6)}
+.rcar .rcard figcaption{margin-top:auto}
+.rcar .rmore[hidden]{display:block;visibility:hidden}
+.rarr{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid #d6d6d2;background:#fff;color:#151515;cursor:pointer}
+.rarr svg{width:20px;height:20px}
+.rarr:hover:not(:disabled){background:var(--brand);border-color:var(--brand)}
+.rarr:disabled{opacity:.35;cursor:default}
+.rvcta{text-align:center;margin-top:22px}
+.rvlink{display:inline-flex;gap:8px;font-weight:700;color:#151515;text-decoration:underline;text-decoration-color:var(--brand);text-decoration-thickness:2px;text-underline-offset:5px}
+.rvlink span{color:#c47a00}
+.rdlg{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 32px);background:transparent}
+.rdlg::backdrop{background:rgba(0,0,0,.55)}
+.rdlg .rcard{box-shadow:none;padding:28px 28px 22px;border-radius:16px}
+.rdlg .rcard blockquote p{margin:0 0 10px}
+.rdx{position:absolute;top:8px;right:10px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:#f1f1ef;font-size:24px;line-height:1;cursor:pointer;color:#151515}
+.rdlg .rcard::before{right:56px}
+@media(max-width:1100px){.rcar .rcard{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:640px){.rcar .rcard{flex-basis:88%}.rarr{display:none}.rcar .rcard blockquote.clamp{-webkit-line-clamp:7;min-height:calc(1.6em*7)}}
+@media(min-width:761px){
+.whform.qx .qform{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 170px;gap:12px}
+.whform.qx .qform .qf textarea{height:50px;min-height:50px;resize:none;padding-top:13px}
+.whform.qx .qform .qff{grid-column:3;grid-row:1/3;align-items:stretch}
+.whform.qx .qform .qff .btn.qsub2{width:100%;height:100%;min-height:112px;flex-direction:column;justify-content:center;gap:8px;font-size:16px;font-weight:700;border-radius:8px}
+.qsub2 svg{width:22px;height:22px;fill:currentColor}
+}
+.whform.qx .qf input::placeholder,.whform.qx .qf textarea::placeholder{color:#777}
+@media(min-width:761px){
+.whin.whf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(330px,.8fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px);position:relative}
+.whin.whf .whtext{max-width:640px}
+.whin.whf h1{font-size:clamp(32px,3.8vw,52px)}
+.whform.qx.hf{margin-top:0;position:relative;z-index:1;padding:clamp(22px,2.4vw,30px);display:block}
+.whform.qx.hf .qxmain{padding:0}
+.whform.qx.hf h2{font-size:clamp(20px,1.8vw,24px)}
+.whform.qx.hf .qxsub{margin:0 0 16px}
+.whform.qx.hf .qform{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.whform.qx.hf .qform .qf textarea{height:auto;min-height:120px;resize:vertical;padding-top:12px}
+.whform.qx.hf .qform .qff{grid-column:auto;grid-row:auto}
+.whform.qx.hf .qform .qff .btn.qsub2{min-height:52px;height:auto;flex-direction:row;gap:10px}
+.whbg img[src*="about-fitting"]{transform:none}
+}
+@media(min-width:761px){
+.whero .whin.whf{padding-top:clamp(48px,5.6vw,80px);padding-bottom:clamp(48px,5.6vw,80px)}
+.whform.qx.hf{padding:22px 24px}
+.whform.qx.hf .qxsub{margin-bottom:12px}
+.whform.qx.hf .qform{gap:8px}
+.whform.qx.hf .qform .qf input{min-height:44px;padding-top:10px;padding-bottom:10px}
+.whform.qx.hf .qform .qf textarea{min-height:96px}
+.whform.qx.hf .qform .qff .btn.qsub2{min-height:48px}
+.whero:has(.whf){margin-bottom:clamp(20px,2.4vw,32px)}
+}
+@media(min-width:761px){
+.whin.whf h1{margin-bottom:22px}
+.whin.whf .lede{margin-bottom:32px}
+.whin.whf .whbadges{margin-top:32px}
+}
+textarea{max-height:220px;resize:vertical}
+.wsband,.wsband[class]{padding:clamp(14px,2vw,22px) 0}
+@media(max-width:760px){.wsband{padding:14px 0}}
+@media(min-width:761px){.whero:has(.whf){margin-bottom:22px}}
+/* header: slim info bar + main bar */
+.top.tb{position:sticky;top:-38px;padding:0;backdrop-filter:none;background:#fff;border-bottom:3px solid var(--brand);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.tb1{background:#151515;color:#e8e8e8;font-size:13.5px;font-weight:500}
+.tb1 .wrap{display:flex;align-items:center;gap:26px;min-height:38px}
+.tb1 a,.tb1 .tbarea{display:inline-flex;align-items:center;gap:7px;color:#e8e8e8;text-decoration:none}
+.tb1 a:hover{color:var(--brand)}
+.tb1 svg{width:15px;height:15px;flex:none;color:var(--brand)}
+.tb1 .tbrev{margin-left:auto}
+.tb1 .tbrev svg{fill:var(--brand);stroke:none}
+.tb2 .wrap{display:flex;align-items:center;gap:20px;min-height:80px}
+.tb2 .brand img{height:38px;display:block}
+.tb #nav{margin-left:auto;gap:2px;display:flex;align-items:center}
+.tb #nav>a,.tb .ddl{font-weight:600;font-size:15px;color:#151515;padding:10px 11px}
+.dd{position:relative;display:flex;align-items:center}
+.tb #nav .ddl{padding-right:2px}
+.ddt{display:grid;place-items:center;width:26px;height:36px;border:0;background:none;color:#151515;cursor:pointer;padding:0;margin-right:4px}
+.ddt .chev{width:15px;height:15px;transition:transform .2s}
+.dd.open .chev,.dd:hover .chev{transform:rotate(180deg)}
+.mega{display:none;position:absolute;top:calc(100% + 20px);left:-20px;z-index:30;width:min(760px,90vw);grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 28px;padding:22px 26px 18px;background:#fff;border-radius:0 0 14px 14px;border-top:3px solid var(--brand);box-shadow:0 22px 48px rgba(0,0,0,.18)}
+.mega::before{content:"";position:absolute;left:0;right:0;top:-26px;height:26px}
+.dd:hover .mega,.dd:focus-within .mega,.dd.open .mega{display:grid}
+.mh{margin:0 0 6px;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c47a00}
+.mcol{display:flex;flex-direction:column}
+.tb #nav .mega a{padding:7px 0;font-weight:500;font-size:15px;color:#151515;border-radius:0}
+.tb #nav .mega a::after{display:none}
+.tb #nav .mega a:hover{color:var(--door)}
+.tb #nav .mega .mall{grid-column:1/-1;margin-top:8px;padding-top:12px;border-top:1px solid var(--line);font-weight:700;text-decoration:underline;text-decoration-color:var(--brand);text-decoration-thickness:2px;text-underline-offset:4px}
+.tcall{flex:none;display:flex;text-decoration:none;border-radius:8px;overflow:hidden;margin-left:10px}
+.tcn{display:flex;align-items:center;gap:10px;background:var(--brand);color:#151515;font:800 20px Montserrat,sans-serif;padding:12px 20px 12px 12px;white-space:nowrap}
+.tcn svg{flex:none;box-sizing:border-box;width:32px;height:32px;padding:6px;border-radius:50%;background:#151515;fill:var(--brand)}
+.tcall:hover .tcn{background:var(--brandhi)}
+.tb .topcall{display:none}
+@media(max-width:1180px){.tb1 .tbarea{display:none}.tb #nav>a,.tb .ddl{padding:10px 7px;font-size:14.5px}.tcn{font-size:18px}.tb2 .brand img{height:32px}}
+@media(max-width:920px){
+ .top.tb{top:0}
+ .tb1{display:none}
+ .tb2 .wrap{min-height:66px;gap:12px}
+ .tb2 .brand img{height:30px}
+ .tcall{margin-left:auto}
+ .tcn{padding:8px 14px 8px 8px;font-size:16px}
+ .tb .menu{margin-left:0}
+ .tb #nav{position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;align-items:stretch;max-height:calc(100vh - 66px);overflow:auto;padding:8px max(5vw,16px) 18px;background:#fff;box-shadow:0 18px 30px rgba(0,0,0,.15);display:none}
+ .tb #nav.open{display:flex}
+ .tb #nav>a,.tb .ddl{padding:13px 12px;font-size:15.5px}
+ .ddt{margin-left:auto;width:44px;height:44px}
+ .dd{flex-wrap:wrap}
+ .dd:hover .mega{display:none}.dd.open .mega,.dd:focus-within .mega{display:grid}
+ .mega{position:static;width:100%;grid-template-columns:minmax(0,1fr);box-shadow:none;border-top:0;border-left:3px solid var(--brand);border-radius:0;padding:4px 0 8px 16px;gap:10px}
+ .mega::before{display:none}
+ .dd:hover .chev{transform:none}.dd.open .chev{transform:rotate(180deg)}
+}
+@media(max-width:560px){.tcall{border-radius:50%;width:44px;height:44px}.tcn{width:44px;height:44px;padding:0;justify-content:center}.tcn>span{display:none}.tcn svg{width:26px;height:26px;padding:5px;background:transparent;fill:#151515}}
+@media(min-width:921px) and (max-width:1180px){.tb #nav .hm{display:none}.tb #nav{gap:0}.tcn{padding:10px 16px 10px 10px}.tcn svg{width:28px;height:28px}}
+/* refined header phone */
+.tcall{border-radius:0;overflow:visible;margin-left:18px;padding-left:22px;border-left:1px solid var(--line)}
+.tcn{background:none!important;padding:0;gap:12px;font:inherit;color:#151515}
+.tci{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff4e0;border:1.5px solid #f6c77a;flex:none;transition:background .2s}
+.tcn .tci svg{width:20px;height:20px;padding:0;background:none;border-radius:0;fill:#c47a00}
+.tcx{display:flex;flex-direction:column;line-height:1.15}
+.tcx small{font:600 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777}
+.tcx b{font:800 22px Montserrat,sans-serif;color:#151515;letter-spacing:-.01em}
+.tcall:hover .tci{background:var(--brand);border-color:var(--brand)}
+.tcall:hover .tci svg{fill:#151515}
+.tcall:hover b{color:#a3560a}
+@media(min-width:921px) and (max-width:1180px){.tcx b{font-size:19px}.tci{width:40px;height:40px}.tcall{margin-left:10px;padding-left:14px}}
+@media(max-width:920px){.tcall{border:0;padding:0;margin-left:auto}.tcx small{display:none}.tcx b{font-size:17px}.tci{width:40px;height:40px}}
+@media(max-width:560px){.tcall{width:auto;height:auto;border-radius:0}.tcn{width:auto;height:auto}.tcx{display:none}.tci{width:44px;height:44px;background:var(--brand);border-color:var(--brand)}.tcn .tci svg{fill:#151515;width:20px;height:20px}}
+@media(max-width:560px){.tcn>.tci{display:grid}}
+/* USP bar attached to hero */
+.uspbar{position:relative;z-index:1;background:var(--brand);color:#151515}
+.uspbar ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.uspbar li{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 12px;font-weight:700;font-size:15px;line-height:1.25;text-align:left}
+.uspbar li+li{border-left:1px solid rgba(21,21,21,.18)}
+.uspbar svg{width:24px;height:24px;flex:none;stroke:#151515}
+.uspbar svg.st{fill:none}
+@media(max-width:1100px){.uspbar li{font-size:13.5px;gap:8px;padding:14px 8px}.uspbar svg{width:20px;height:20px}}
+@media(max-width:920px){.uspbar ul{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.uspbar ul::-webkit-scrollbar{display:none}.uspbar li{flex:none;padding:13px 16px;white-space:nowrap}}
+@media(max-width:920px){.uspbar ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.uspbar li{white-space:normal;justify-content:flex-start;padding:11px 10px;font-size:13.5px;border-left:0!important;border-top:1px solid rgba(21,21,21,.15)}.uspbar li:nth-child(-n+2){border-top:0}.uspbar li:nth-child(even){border-left:1px solid rgba(21,21,21,.15)!important}.uspbar li:last-child{grid-column:1/-1;justify-content:center}}
+/* hero refresh: accent headline, ticks, Google chip */
+.whero .whin.whf h1{text-transform:none;letter-spacing:-.02em;line-height:1.05;font-size:clamp(36px,4.6vw,60px)}
+.whero h1 .acc{color:var(--brand)}
+.wticks{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(2,max-content);gap:10px 26px}
+.wticks li{display:flex;align-items:center;gap:9px;color:#eee;font-size:15.5px;font-weight:600}
+.wticks svg{width:20px;height:20px;flex:none;fill:#151515;background:var(--brand);border-radius:50%;padding:3px}
+.whf .btns{margin-bottom:26px}
+.whf .whtext{display:flex;flex-direction:column}
+.whf .wticks{order:3}.whf .btns{order:4}.whf .gchip{order:5}
+.gchip{display:inline-flex;align-self:flex-start;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;backdrop-filter:blur(6px);transition:background .2s}
+.gchip:hover{background:rgba(255,255,255,.16);color:#fff}
+.gchip .gmark{width:28px;height:28px;flex:none;background:#fff;border-radius:50%;padding:4px}
+.gchip span{display:flex;flex-direction:column;line-height:1.25}.gchip b{font-size:14.5px}.gchip small{font-size:12.5px;color:#bbb}
+.whero:has(.whf){margin-bottom:0}
+@media(max-width:560px){.wticks{grid-template-columns:1fr;gap:9px}}
+/* light USP band under hero */
+.uband{background:#f4f2ee;padding:clamp(34px,4vw,52px) 0;margin-bottom:clamp(20px,3vw,40px)}
+.uband ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.uband li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.uband .uic{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:14px}
+.uband .uic svg{width:26px;height:26px;stroke:var(--brand);fill:none}
+.uband strong{font-size:17px;margin-bottom:4px;color:#151515}
+.uband small{font-size:14.5px;color:var(--soft);line-height:1.45;max-width:250px}
+@media(max-width:760px){.uband ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.uband strong{font-size:15px}.uband small{font-size:13.5px}}
+/* image-led service cards */
+.mhead{max-width:760px;margin:0 0 clamp(24px,3vw,36px)}
+.mhead h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+.mhead p{color:var(--soft);font-size:16.5px;margin:0}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.mcard{display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:#151515;color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.18);color:#fff}
+.mcard .ph{aspect-ratio:1/1;margin:0;border-radius:0;flex:1}
+.mcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.mcard:hover .ph img{transform:scale(1.04)}
+.mcard>div:last-child{padding:14px 16px 16px}
+.mcard h3{color:#fff;font-size:17px;line-height:1.25;margin:0 0 4px}
+.mcard>div:last-child>span{color:var(--brand);font-weight:700;font-size:14px}
+.mall2{background:var(--brand);color:#151515;background-image:none}
+.mall2:hover{color:#151515}
+.mall2 .mallin{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 22px!important}
+.mall2 .scic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#151515;margin-bottom:14px}
+.mall2 .scic svg{width:22px;height:22px;fill:var(--brand)}
+.mall2 h3{color:#151515;font-size:21px}
+.mall2 p{font-size:14.5px;margin:0 0 18px;color:#151515}
+.mall2 .btn.call{background:#151515;color:#fff;padding:11px 18px;font-size:14.5px}
+@media(max-width:1000px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.mall2{grid-column:span 2}}
+@media(max-width:760px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mall2{grid-column:1/-1}.mcard h3{font-size:15px}.mcard>div:last-child{padding:11px 12px 13px}.mcard>div:last-child>span{font-size:13px}.mcard .ph{aspect-ratio:4/3.4}}
+@media(max-width:760px){.mall2{grid-column:auto}.mall2 .mallin{padding:16px 14px!important}.mall2 h3{font-size:17px}.mall2 p{display:none}.mall2 .scic{width:38px;height:38px;margin-bottom:10px}.mall2 .btn.call{padding:9px 12px;font-size:13px}}
+.uband{background:#fff;border-bottom:1px solid #ecebe7}
+.uband .uic{background:#fff6e8;box-shadow:none}
+/* hero v5: pill, pill buttons, glass USP boxes, overlapping form */
+.hpill{display:inline-flex;align-self:flex-start;align-items:center;gap:9px;padding:7px 14px 7px 8px;margin:0 0 20px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:600;text-decoration:none;backdrop-filter:blur(6px)}
+.hpill:hover{background:rgba(255,255,255,.18);color:#fff}
+.hpill .gmark{width:22px;height:22px;background:#fff;border-radius:50%;padding:3px;flex:none}
+.whf .hpill{order:0}
+.hbtns{align-items:center;gap:12px}
+.whero .hbtns .btn.call.hq1{border-radius:999px;text-transform:none;letter-spacing:0;font-size:16.5px;padding:8px 8px 8px 24px;gap:14px}
+.hqa{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#151515}
+.hqa svg{width:18px;height:18px;fill:var(--brand)}
+.hphone{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#151515;border-radius:999px;padding:14px 22px;font-weight:800;font-size:17px;text-decoration:none;transition:background .2s}
+.hphone:hover{background:#fff3df;color:#151515}
+.hphone svg{width:19px;height:19px;fill:var(--brand)}
+.hboxes{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px}
+.hboxes li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.hboxes svg{width:26px;height:26px;flex:none;stroke:var(--brand)}
+.hboxes span{display:flex;flex-direction:column;line-height:1.3}
+.hboxes b{font-size:14.5px;color:#fff}.hboxes small{font-size:12.5px;color:#c4c4c4}
+@media(max-width:1180px){.hboxes{grid-template-columns:1fr 1fr}.hboxes li:last-child{grid-column:1/-1}}
+@media(max-width:760px){.hboxes{grid-template-columns:1fr;margin-top:28px;gap:8px}.hboxes li:last-child{grid-column:auto}.hboxes li{padding:11px 14px}.hbtns{flex-direction:column;align-items:stretch}.whero .hbtns .btn.call.hq1{justify-content:space-between}.hphone{justify-content:center}}
+@media(min-width:1001px){
+.wov .whin.whf{align-items:end;padding-top:clamp(60px,6vw,96px);padding-bottom:clamp(48px,5vw,72px)}
+.wov .whform.qx.hf{margin-bottom:-170px;box-shadow:0 24px 60px rgba(0,0,0,.22)}
+.whero.wov{margin-bottom:0}
+.wov~.msvc{padding-top:clamp(44px,4.5vw,64px)}
+.wov~.msvc .mhead{max-width:min(760px,54%)}
+}
+.whf .hboxes{order:6}.whf .hbtns{margin-bottom:0}
+.whero:has(.whf){margin-bottom:clamp(20px,2.4vw,32px)}
+/* hero buttons: match site button shape */
+.whero .hbtns .btn.call.hq1{border-radius:4px;padding:16px 26px;gap:10px;font-size:17px;text-transform:uppercase;letter-spacing:.02em;min-height:56px}
+.hqa{width:auto;height:auto;background:none;border-radius:0}
+.hqa svg{width:20px;height:20px;fill:#151515}
+.hphone{border-radius:4px;padding:0 26px;min-height:56px;font-size:17px}
+@media(max-width:760px){.whero .hbtns .btn.call.hq1{justify-content:center}}
+.whero .hbtns .btn.call.hcall{border-radius:4px;min-height:58px;padding:0 28px;font-size:18px}
+.whero .hbtns .btn.call.hcall svg{width:20px;height:20px}
+.whero .hbtns .hq2{border-radius:4px;min-height:58px;padding:0 24px;font-size:16px}
+@media(max-width:760px){.whero .hbtns .btn{width:100%}}
+/* hero buttons per James's mock */
+.whero .hbtns{gap:14px}
+.whero .hbtns .btn.call.hcall{border-radius:8px;text-transform:none;letter-spacing:0;font-size:18px;font-weight:700;min-height:58px;padding:0 32px;gap:12px}
+.whero .hbtns .btn.call.hcall svg{fill:#151515}
+.whero .hbtns .btn.hq2{border-radius:8px;background:#fff;color:#151515;border:1px solid #d9d9d9;text-transform:none;letter-spacing:0;font-size:18px;font-weight:700;min-height:58px;padding:0 26px;gap:12px}
+.whero .hbtns .btn.hq2:hover{background:#f6f6f4;color:#151515}
+.hq2 .tri{width:11px;height:11px;fill:#151515}
+.whero .hbtns .btn.call.hcall svg{width:23px;height:23px;stroke:#151515;stroke-width:1.4;stroke-linejoin:round;overflow:visible}
+/* related: one row */
+.rel .mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rel .mall2{grid-column:auto}
+@media(max-width:1000px){.rel .mall2 p{display:none}}
+@media(max-width:760px){.rel .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* home: full-width alternating bands so sections don't blend */
+.band.hbw,.band.hbd,.band.revc{padding:clamp(48px,5.5vw,80px) 0}
+.band.hbw{background:#fff}
+.hbw .howbox{background:none;box-shadow:none;padding:0;border-radius:0}
+.band.revc{background:var(--bg)}
+.band.hbd{background:#151515;color:#fff}
+.hbd .bx{background:none;box-shadow:none;border:0;padding:0}
+.hbd h2{color:#fff;font-size:clamp(28px,3.2vw,40px)}
+.hbd .prose p{color:#c9c9c9}
+.hbd .btn.dark{background:var(--brand);color:#151515}
+.hbd .btn.dark:hover{background:var(--brandhi,#ffb43c);color:#151515}
+.hbd .towns li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#ddd}
+.hbd .towns li:has(a){border-color:rgba(248,161,27,.55)}
+.hbd .towns a{color:#fff}
+.hbd .towns li:has(a):hover{background:var(--brand);border-color:var(--brand)}.hbd .towns li:has(a):hover a{color:#151515}
+.hbw .narrowfaq h2{font-size:clamp(28px,3.2vw,40px)}
+.hbw + .cta,.hbw + section{margin-top:clamp(24px,3vw,40px)}
+/* homepage areas: text + town grid + map */
+.hagrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,64px);align-items:center}
+.harea .eyebrow{color:var(--brand)}
+.harea h2{margin:4px 0 12px;line-height:1.1}
+.halede{color:#c9c9c9;margin:0 0 24px;max-width:600px}
+.tgrid{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tgrid a{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.25;transition:background .2s,border-color .2s,color .2s}
+.tgrid svg{width:16px;height:16px;flex:none;fill:var(--brand)}
+.tgrid span{flex:1;min-width:0}
+.tgrid i{font-style:normal;color:var(--brand);opacity:0;transform:translateX(-4px);transition:.2s}
+.tgrid a:hover{background:var(--brand);border-color:var(--brand);color:#151515}
+.tgrid a:hover svg{fill:#151515}.tgrid a:hover i{opacity:1;transform:none;color:#151515}
+.habtns{display:flex;flex-wrap:wrap;gap:12px}
+.habtns .btn{border-radius:8px;min-height:52px}
+.habtns .btn.call svg{fill:#151515}
+.btn.haall{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.haall:hover{background:#fff;color:#151515}
+.hanote{color:#9a9a9a;font-size:14px;margin:14px 0 0}
+.hamap .cmap svg{border:0;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.hamap .cmap figcaption{color:#bbb;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}
+.hamap .cmap figcaption .cnote{color:#888}
+@media(max-width:1000px){.hagrid{grid-template-columns:minmax(0,1fr)}.hamap{max-width:640px}}
+@media(max-width:560px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.habtns .btn{width:100%}}
+.tgrid{grid-auto-rows:1fr}.tgrid a{height:100%;box-sizing:border-box}.tgrid span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.tgrid i{display:none}.tgrid a{padding:10px 10px;gap:7px;font-size:14px}.tgrid{gap:7px}}
+/* nicer "All our services" card */
+.mcard.mall2{position:relative;overflow:hidden;background:linear-gradient(150deg,#ffb53d 0%,var(--brand) 55%,#e8900c 100%)}
+.mallwm{position:absolute;right:-34px;top:38%;width:190px;height:190px;fill:rgba(21,21,21,.07);transform:rotate(-30deg);pointer-events:none}
+.mall2 .mallin{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:22px 20px 14px!important}
+.malle{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#151515;color:var(--brand);padding:5px 10px;border-radius:999px;margin-bottom:14px}
+.mall2 .mallin h3{color:#151515;font-size:clamp(20px,1.8vw,24px);line-height:1.15;margin:0 0 12px}
+.mallp{font-size:13px;font-weight:700;color:rgba(21,21,21,.7);margin:0 0 6px!important;text-transform:uppercase;letter-spacing:.04em}
+.mallul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mallul li{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#151515;line-height:1.25}
+.mallul svg{width:16px;height:16px;flex:none;fill:var(--brand);background:#151515;border-radius:50%;padding:2px}
+.mall2 .mallft{position:relative;background:#151515;padding:14px 16px 16px}
+.mall2 .mallft h3{color:#fff;font-size:17px;margin:0 0 4px}
+.mall2 .mallft span{color:var(--brand);font-weight:700;font-size:14px}
+.mcard.mall2:hover{color:#151515}
+.mall2:hover .mallwm{fill:rgba(21,21,21,.11)}
+@media(max-width:760px){.mall2 .mallin{padding:14px 12px 10px!important}.malle{font-size:10.5px;padding:4px 8px;margin-bottom:10px}.mall2 .mallin h3{font-size:17px}.mallp{display:none}.mallul{gap:5px}.mallul li{font-size:12.5px}.mallul li:nth-child(n+4){display:none}.mall2 .mallft{padding:11px 12px 13px}.mall2 .mallft h3{font-size:15px}.mall2 .mallft span{font-size:13px}}
+@media(max-width:760px){.mall2 .mlx{display:none}.malle{white-space:nowrap}.mallul li:nth-child(n+3){display:none}.mallul li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mallul li{min-width:0}.mallul{width:100%}}
+/* horizontal service cards */
+.hshead{text-align:center;max-width:720px;margin:0 auto clamp(26px,3vw,40px)}
+.hshead .eyebrow{color:var(--brand);text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:800;margin:0 0 6px}
+.hshead h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+.hshead h2 .acc{color:var(--brand)}
+.hshead p{color:var(--soft);margin:0}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);background:#fff;border:1px solid #e9e5dd;border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;min-height:200px;transition:box-shadow .2s,transform .2s,border-color .2s}
+.hcard:hover{box-shadow:0 14px 34px rgba(0,0,0,.1);transform:translateY(-2px);border-color:var(--brand);color:inherit}
+.hctx{display:flex;flex-direction:column;align-items:flex-start;padding:20px 18px}
+.hcic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand);margin-bottom:14px;flex:none}
+.hcic svg{width:22px;height:22px;stroke:#151515;fill:none}
+.hcard h3{font-size:17px;line-height:1.2;margin:0 0 6px}
+.hcard p{font-size:14px;line-height:1.45;color:var(--soft);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hcm{margin-top:auto;font-weight:700;font-size:14px;color:#b86e00}
+.hcard:hover .hcm{color:#151515}
+.hcph{margin:0;border-radius:0;height:100%;aspect-ratio:auto}
+.hcph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.hcard:hover .hcph img{transform:scale(1.05)}
+.hcall{grid-template-columns:1fr;background:#151515;border-color:#151515;color:#fff;background-image:radial-gradient(circle at 100% 0%,rgba(248,161,27,.3),transparent 60%)}
+.hcall:hover{color:#fff;border-color:var(--brand)}
+.hcall h3{color:#fff;font-size:20px}.hcall p{color:#c9c9c9;-webkit-line-clamp:4}
+.hcall .hcic svg{fill:#151515;stroke:none}
+.hcall .hcm{color:var(--brand)}.hcall:hover .hcm{color:var(--brand)}
+@media(max-width:1100px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.hgrid{grid-template-columns:1fr;gap:12px}.hcard{min-height:150px;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}.hctx{padding:16px 14px}.hcic{width:38px;height:38px;margin-bottom:10px}.hcic svg{width:19px;height:19px}.hcard p{-webkit-line-clamp:2;font-size:13.5px}}
+.hgrid{align-items:stretch;grid-auto-rows:1fr}
+.hcard{height:100%;box-sizing:border-box;align-items:stretch}
+.hcph{position:relative;height:auto;min-height:100%;aspect-ratio:auto!important}
+.hcph img{position:absolute;inset:0}
+@media(max-width:620px){.hgrid{grid-auto-rows:auto}.hcard{min-height:140px}}
+/* angled photo edge */
+.hcph{clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);margin-left:-12%}
+.hcard{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.hctx{position:relative;z-index:1}
+@media(max-width:620px){.hcph{margin-left:-6%;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}}
+.band.msvc{padding-bottom:clamp(48px,5.5vw,80px)}
+.band.habout{border-top:1px solid #e6e3dc}
+.band.hhow{background:#fff6e8;border-top:1px solid #f6e3c4;border-bottom:1px solid #f6e3c4}
+.habout + .hhow,.hhow + .revc{margin-top:0}
+/* about v5: photo, text + ticks, stats card */
+.ab3{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,3.5vw,52px);align-items:center}
+.ab3img{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
+.ab3ring{position:absolute;inset:6% -4% -4% 6%;border-radius:50%;background:var(--brand)}
+.ab3ph{position:relative;margin:0;width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18);border:6px solid #fff}
+.ab3ph img{width:100%;height:100%;object-fit:cover}
+.ab3text .eyebrow,.hsteps .eyebrow{color:var(--brand);text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:800;margin:0 0 6px}
+.ab3text h2{font-size:clamp(28px,3.2vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
+.acc{color:var(--brand)}
+.ab3text>p:not(.eyebrow){color:var(--soft);margin:0 0 18px}
+.ab3ticks{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.ab3ticks li{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}
+.ab3ticks svg{width:20px;height:20px;flex:none;fill:#151515;background:var(--brand);border-radius:50%;padding:3px}
+.btn.ab3btn{border-radius:8px;min-height:52px;padding:0 26px}
+.ab3stats{background:#fff;border:1px solid #e9e5dd;border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.08);padding:8px 22px}
+.ab3stats>div{display:flex;align-items:center;gap:14px;padding:16px 0}
+.ab3stats>div+div{border-top:1px solid #eee9df}
+.ab3stats svg{width:46px;height:46px;flex:none;padding:11px;border-radius:50%;background:#fff3df;stroke:#c97800}
+.ab3stats span{display:flex;flex-direction:column;line-height:1.2}
+.ab3stats b{font:800 24px/1.1 Montserrat,Inter,sans-serif;color:#151515}
+.ab3stats small{color:var(--soft);font-size:13.5px}
+@media(max-width:1100px){.ab3{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.ab3stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 16px;padding:6px 18px}.ab3stats>div+div{border-top:0}}
+@media(max-width:760px){.ab3{grid-template-columns:1fr}.ab3img{max-width:300px}.ab3stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ab3stats>div{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 0}.ab3ticks{grid-template-columns:1fr}}
+/* steps row */
+.band.hsteps{padding:clamp(48px,5.5vw,80px) 0;background:var(--bg)}
+.habout + .hsteps{margin-top:0}
+.hs2head{text-align:center;margin:0 auto clamp(28px,3.5vw,44px)}
+.hs2head h2{font-size:clamp(28px,3.2vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.srow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:14px;align-items:start}
+.srow>li:not(.sarli){display:flex;gap:14px;align-items:flex-start}
+.sic{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:50%;background:var(--brand);box-shadow:0 8px 20px rgba(248,161,27,.35)}
+.sic svg{width:26px;height:26px;stroke:#151515}
+.srow b{display:block;font:800 22px/1 Montserrat,Inter,sans-serif;color:var(--brand);margin:2px 0 6px}
+.srow h3{font-size:17px;margin:0 0 4px}
+.srow p{font-size:14px;line-height:1.5;color:var(--soft);margin:0}
+.sarli{align-self:center;padding-bottom:20px}
+.sarw{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #ddd6c8;color:#c97800;background:#fff}
+.sarw svg{width:16px;height:16px}
+@media(max-width:1000px){.srow{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}.sarli{display:none}}
+@media(max-width:560px){.srow{grid-template-columns:1fr;gap:20px}}
+.hsteps + .revc{background:#fff;margin-top:0}
+/* about image: rounded rectangle + offset block + badge */
+.ab3img{aspect-ratio:4/5;max-width:420px;justify-self:stretch}
+.ab3ring{inset:22px -14px -14px 22px;border-radius:18px;background:var(--brand)}
+.ab3ph{border-radius:16px;border:0;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.ab3badge{position:absolute;left:-14px;bottom:26px;display:flex;align-items:center;gap:10px;background:#151515;color:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.ab3badge svg{width:26px;height:26px;stroke:var(--brand);flex:none}
+.ab3badge span{display:flex;flex-direction:column;line-height:1.25}.ab3badge strong{font-size:14px}.ab3badge small{font-size:12px;color:#bbb}
+.ab3text>p:not(.eyebrow){margin:0 0 12px}.ab3ticks{margin-top:18px}
+@media(max-width:760px){.ab3img{max-width:340px;justify-self:center;aspect-ratio:4/4.2}.ab3badge{left:10px}}
+@media(max-width:760px){.ab3img{width:calc(100% - 14px);justify-self:start;margin-bottom:14px}}
+.absteps{margin-top:clamp(40px,5vw,64px);padding-top:clamp(36px,4.5vw,56px);border-top:1px solid #ece8e0}
+.absteps .hs2head{margin-bottom:clamp(24px,3vw,36px)}
+.absteps .hs2head h2{font-size:clamp(24px,2.6vw,34px)}
+.absteps .eyebrow{color:var(--brand);text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:800;margin:0 0 6px}
+.absteps .sarw{background:#f6f6f4}
+.habout + .revc{margin-top:0;border-top:1px solid #e6e3dc}
+.hcard h2{font-size:17px;line-height:1.2;margin:0 0 6px}.hcall h2{color:#fff;font-size:20px}
+.hcwide{grid-column:1/-1;min-height:0}
+.hcwide .hctx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 18px;padding:22px 24px}
+.hcwide .hcic{margin:0;grid-row:1/3}.hcwide h2{margin:0}.hcwide p{margin:0;grid-column:2}.hcwide .hcm{grid-column:3;grid-row:1/3;margin:0;white-space:nowrap}
+.hg4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hg4 .hcard{grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:0}
+.hg4 .hcph{order:-1;aspect-ratio:16/10!important;min-height:0;height:auto;margin:0;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+.hg4 .hcph img{position:absolute;inset:0}
+.hg4 .hctx{padding:4px 18px 20px}
+.hg4 .hcic{margin-top:-30px;border:4px solid #fff;width:52px;height:52px;position:relative;z-index:2}
+.hg4 .hcall .hctx{padding:22px 20px}.hg4 .hcall .hcic{margin-top:0;border:0}
+@media(max-width:1000px){.hg4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.hcwide .hctx{grid-template-columns:auto 1fr}.hcwide .hcm{grid-column:1/-1;grid-row:auto}.hg4 .hcard{grid-template-columns:1fr}.hg4 .hcph{margin-left:0}}
+a.hcwide{display:flex;align-items:center;gap:18px;margin-top:18px;padding:22px 26px;border-radius:12px;background:#151515;background-image:radial-gradient(circle at 100% 0%,rgba(248,161,27,.25),transparent 55%);color:#fff;text-decoration:none}
+a.hcwide:hover{color:#fff}
+a.hcwide .hcic{margin:0;flex:none}a.hcwide .hcic svg{fill:#151515;stroke:none}
+.hwt{flex:1;display:flex;flex-direction:column;gap:4px}.hwt b{font:700 20px/1.2 Montserrat,Inter,sans-serif}.hwt small{color:#c9c9c9;font-size:15px}
+a.hcwide .btn.call{border-radius:8px;flex:none}a.hcwide .btn.call svg{fill:#151515}
+@media(max-width:620px){a.hcwide{flex-direction:column;align-items:flex-start}a.hcwide .btn{width:100%}}
+.noic .hcard .hcic{display:none}
+.noic .hctx{justify-content:center;padding:24px 20px}
+.noic .hcm{margin-top:4px}
+.hg4.noic .hctx{padding:16px 18px 20px;justify-content:flex-start}
+.hg4.noic .hcall .hctx{justify-content:center}
+.hg4 .hcall{grid-template-rows:1fr}
+/* homepage backgrounds: services white, about light grey, reviews white */
+.band.msvc:not(.rel){background:#fff;border-bottom:1px solid #ecebe7}
+.msvc:not(.rel) .hcard{border-color:#e6e2da;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.band.habout{background:#f7f6f3;border-top:0}
+.habout .absteps{border-top-color:#e6e3dc}
+.habout .sarw{background:#fff}
+.habout + .revc{background:#fff;border-top:1px solid #ecebe7}
+.habout + .revc .rcard{border:1px solid #e6e2da;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+/* reversed: services light grey, about white, reviews light grey */
+.band.msvc:not(.rel){background:#f7f6f3;border-bottom:1px solid #ecebe7}
+.band.habout{background:#fff}
+.habout .sarw{background:#f7f6f3}
+.habout + .revc{background:#f7f6f3;border-top:1px solid #ecebe7}
+@media(min-width:761px){.whero:has(.whf){margin-bottom:0}}
+.band.msvc:not(.rel){padding:clamp(48px,5.5vw,80px) 0}
+.tb1 .tbr{margin-left:auto}
+@media(max-width:1180px){.tb1 .tbarea{display:inline-flex}.tb1 .tbarea span{max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+/* more breathing room between sections */
+.band{padding:clamp(22px,3vw,40px) 0}
+.band.hbw,.band.hbd,.band.revc,.band.msvc:not(.rel),.band.habout{padding:clamp(60px,7vw,104px) 0}
+.band.rel{padding:clamp(40px,5vw,72px) 0}
+.absteps{margin-top:clamp(48px,6vw,80px);padding-top:clamp(44px,5.5vw,72px)}
+/* About page */
+.band.abpg,.band.abstory,.band.abhow,.band.abwhy{padding:clamp(60px,7vw,104px) 0}
+.band.abstory,.band.abwhy{background:#f7f6f3}
+.band.abhow{background:#fff}
+.abpg .ab3text .btn.call{border-radius:8px;min-height:52px;padding:0 26px}
+.abs2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
+.abs2 h3{font-size:19px;margin:22px 0 8px}
+.abimg2 .ab3ring{inset:22px 22px -14px -14px}
+.abhow .sarw{background:#f7f6f3}
+.abwhy .hs2head p{color:var(--soft);margin:10px 0 0}
+.abwhy .why6>div{border:1px solid #ebe7df;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.05);text-align:left;padding:28px 26px}
+.abwhy .why6 .ico{width:52px;height:52px}
+.abwhy + .revc{border-top:0}
+@media(max-width:900px){.abs2{grid-template-columns:1fr}.abs2 .abimg2{order:-1;max-width:340px;justify-self:center;width:calc(100% - 14px);aspect-ratio:4/4.2}}
+.band.abpg,.band.abstory,.band.abhow,.band.abwhy,.abwhy + .revc{margin-top:0;margin-bottom:0}
+.phead + .abpg{margin-top:0}
+.abwhy + .revc{background:#fff}
+.abhow .eyebrow,.abwhy .eyebrow,.abstory .eyebrow{color:var(--brand);text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:800;margin:0 0 6px}
+.phead:has(+ .abpg){margin-bottom:0}
+@media(max-width:1100px){.ab3stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.ab3stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;padding:6px 14px}.ab3stats svg{width:40px;height:40px;padding:9px}.ab3stats b{font-size:21px}.ab3stats small{font-size:12.5px}}
+/* Homepage areas v3 */
+.band.harea2{position:relative;overflow:hidden;background:#151515 radial-gradient(900px 500px at 100% 0,rgba(248,161,27,.13),transparent 60%)}
+.ha2{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ha2text .eyebrow{color:var(--brand);text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:800;margin:0 0 8px}
+.ha2text h2{font-size:clamp(28px,3.2vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px}
+.ha2pts{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px}
+.ha2pts li{display:flex;gap:12px;align-items:flex-start;color:#bdbdbd;font-size:15px;line-height:1.4}
+.ha2pts svg{width:34px;height:34px;flex:none;fill:var(--brand);background:rgba(248,161,27,.12);border-radius:8px;padding:8px}
+.ha2pts b{display:block;color:#fff;font-size:15.5px}
+.ha2panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:clamp(20px,2.5vw,30px)}
+.ha2ph{color:#fff;font:700 18px/1.2 Montserrat,Inter,sans-serif;margin:0 0 16px}
+.ha2panel .tgrid{margin:0;gap:10px}
+.ha2panel .tgrid a{padding:13px 14px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.ha2panel .tgrid i{opacity:.0}
+.ha2panel .hanote{margin-top:16px;text-align:center}
+@media(max-width:900px){.ha2{grid-template-columns:1fr}}
+@media(max-width:760px){.ha2panel{padding:16px}.ha2panel .tgrid a{padding:11px 10px}}
+.ha2panel .tgrid span{white-space:normal;overflow:visible}
+.hcmore{display:flex;justify-content:center;margin-top:clamp(24px,3vw,36px)}
+.hcmorebtn{min-height:44px;padding:0 20px;border-radius:8px;font-size:15px;background:#fff;color:#151515;border:1.5px solid #151515}
+.hcmorebtn:hover{background:#151515;color:#fff}
+.hcmorebtn span{color:var(--brand);margin-left:4px}
+.hcmorebtn{gap:8px}.hcmorebtn span{font-size:17px;font-weight:800;margin:0;opacity:1;line-height:1}
+/* hero stat row */
+.hboxes.hstat{display:flex;flex-wrap:wrap;gap:14px clamp(22px,3vw,40px);max-width:none}
+.hstat li{padding:0;background:none;border:0;backdrop-filter:none;gap:12px}
+.hstat li:last-child{grid-column:auto}
+.hstat i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(248,161,27,.16);border:1px solid rgba(248,161,27,.35);flex:none}
+.hstat svg{width:22px;height:22px;stroke:var(--brand)}
+.hstat b{font:800 20px/1.1 Montserrat,Inter,sans-serif;color:#fff}
+.hstat small{font-size:13px;color:#c4c4c4;margin-top:2px}
+@media(max-width:760px){.hboxes.hstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hstat li{flex-direction:column;align-items:flex-start;gap:8px;padding:0}.hstat i{width:40px;height:40px}.hstat svg{width:19px;height:19px}.hstat b{font-size:18px}.hstat small{font-size:12px}}
+@media(max-width:760px){
+.ab3 .ab3text{order:1}.ab3 .ab3img{order:2}.ab3 .ab3stats{order:3}
+.ab3img,.abs2 .abimg2{aspect-ratio:16/10;max-width:none;width:calc(100% - 10px);justify-self:start;margin:4px 0 10px}
+.ab3ring,.abimg2 .ab3ring{inset:12px -10px -10px 12px;border-radius:14px}
+.ab3ph{border-radius:12px}
+.ab3badge{left:10px;bottom:12px;padding:8px 12px;gap:8px;border-radius:10px}
+.ab3badge svg{width:20px;height:20px}
+.ab3badge strong{font-size:13px}.ab3badge small{font-size:11px}
+.abs2 .abimg2{order:2}
+}
+/* feature cards under hero */
+.ufeat{background:linear-gradient(#151515 0 64px,#f7f6f3 64px);padding:0}
+.ufeat ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative;top:-24px}
+.ufeat li{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:12px;padding:24px 22px;box-shadow:0 14px 34px rgba(0,0,0,.12);border:1px solid #ece8e0}
+.ufeat h3{font-size:17px;margin:0 0 6px;line-height:1.25}
+.ufeat p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5}
+.ufic{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#fff3df}
+.ufic svg{width:22px;height:22px;stroke:#c97800}
+.ufeat li:first-child{background:var(--brand);border-color:var(--brand)}
+.ufeat li:first-child .ufic{background:#151515}
+.ufeat li:first-child .ufic svg{stroke:var(--brand)}
+.ufeat li:first-child p{color:#2a2a2a}
+.ufeat ~ .band.msvc:not(.rel){padding-top:clamp(36px,4.5vw,64px)}
+@media(max-width:1000px){.ufeat ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ufeat{background:linear-gradient(#151515 0 40px,#f7f6f3 40px)}.ufeat ul{gap:10px;top:-16px}.ufeat li{padding:16px 14px;gap:10px}.ufeat h3{font-size:15px}.ufeat p{font-size:13px}.ufic{width:38px;height:38px}.ufic svg{width:19px;height:19px}}
+.ufeat{background:#f7f6f3}
+.ufeat ul{top:0;margin-top:-72px;z-index:3}
+.whero:has(+ .ufeat){margin-bottom:0}
+.whero:has(+ .ufeat) .whin.whf{padding-bottom:calc(clamp(48px,5.6vw,80px) + 72px)}
+@media(max-width:760px){.ufeat{background:#f7f6f3}.ufeat ul{top:0;margin-top:-40px}.whero:has(+ .ufeat) .whin.whf{padding-bottom:72px}}
+@media(max-width:760px){.ufeat{padding-bottom:16px}}
+/* one long card */
+.ufeat ul{gap:0;background:#fff;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.12);border:1px solid #ece8e0;overflow:hidden}
+.ufeat li,.ufeat li:first-child{background:none;border:0;border-radius:0;box-shadow:none;padding:26px 24px}
+.ufeat li+li{border-left:1px solid #eee9df}
+.ufeat li:first-child .ufic{background:#fff3df}
+.ufeat li:first-child .ufic svg{stroke:#c97800}
+.ufeat li:first-child p{color:var(--soft)}
+@media(max-width:1000px){.ufeat li+li{border-left:0}.ufeat li:nth-child(even){border-left:1px solid #eee9df}.ufeat li:nth-child(n+3){border-top:1px solid #eee9df}}
+@media(max-width:760px){.ufeat li,.ufeat li:first-child{padding:16px 14px}}
+.srow .snoic b{font-size:34px;margin:0 0 10px}
+.srow .snoic h3{font-size:18px}
+@media(max-width:760px){.srow .snoic b{font-size:28px;margin-bottom:6px}}
+.srow:has(.snoic) .sarli{align-self:start;padding:6px 0 0}
+.band.abwhy{background:#fff}
+.abwhy + .revc{background:#f7f6f3}
+.abwhy .why6>div{background:#f7f6f3;box-shadow:none}
+/* areas refine */
+.ha2{align-items:start}
+.ha2text{padding-top:8px}
+.ha2hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ha2hd .ha2ph{margin:0}
+.ha2hd span{color:#9a9a9a;font-size:13.5px}
+.ha2panel{background:rgba(255,255,255,.035)}
+.ha2panel .tgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ha2panel .tgrid a{padding:12px 14px;min-height:48px;font-size:14.5px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.09)}
+.ha2panel .tgrid svg{width:14px;height:14px;opacity:.9}
+.ha2panel .tgrid i{display:inline;opacity:0}
+.ha2panel .tgrid a:hover i{opacity:1}
+.ha2panel .tgall a{background:transparent;border:1px solid var(--brand);color:var(--brand);justify-content:space-between}
+.ha2panel .tgall i{opacity:1;color:var(--brand);transform:none}
+.ha2panel .tgall a:hover{background:var(--brand);color:#151515}
+.ha2pts{margin-bottom:30px}
+@media(max-width:1000px){.ha2panel .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ha2hd{flex-direction:column;gap:2px;align-items:flex-start}.ha2panel .tgrid a{padding:11px 10px;font-size:14px}.ha2panel .tgrid i{display:none}.ha2panel .tgall i{display:inline}}
+.revc + .cbanw{background:#fff;padding:clamp(48px,6vw,80px) 0}
+/* tips cards: uniform images */
+.scard2 .ph,.scard2 .ph:has(> img[src*="rogue-locksmith-49er"]){aspect-ratio:16/9;height:auto}
+.scard2 .ph img{width:100%;height:100%;object-fit:cover;object-position:center}
+.pgrid .scard2{height:100%;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+@media(max-width:760px){
+.ufeat li,.ufeat li:first-child{flex-direction:row;align-items:center;gap:10px;padding:13px 12px}
+.ufeat p{display:none}
+.ufeat h3{font-size:13.5px;margin:0;line-height:1.25}
+.ufic{width:32px;height:32px;border-radius:8px;flex:none}
+.ufic svg{width:17px;height:17px}
+.ufeat ul{margin-top:-28px}
+.whero:has(+ .ufeat) .whin.whf{padding-bottom:56px}
+}
+.ufic svg,.ab3stats svg,.ab3badge svg{stroke-width:2.4}
+.ufic svg,.ab3stats svg{stroke:#b86a00}
+.band.abwhy{background:#f7f6f3}
+.abwhy + .revc{background:#fff}
+.abwhy .why6>div{background:#fff}
+.absteps .howbox,.abhow .howbox{background:none;box-shadow:none;padding:0;border:0}
+.band.abwhy{background:#f7f6f3}
+.abwhy + .revc{background:#fff}
+.abwhy .why6>div{background:#fff}
+.absteps .howbox,.abhow .howbox{background:none;box-shadow:none;padding:0;border:0}
+.absteps .howbox h2,.abhow .howbox h2{font-size:clamp(26px,3vw,38px);margin:4px 0 clamp(24px,3vw,36px)}
+@media(max-width:760px){.absteps .steps4,.abhow .steps4{gap:22px}}
+.ufeat ~ .band.msvc:not(.rel){padding-top:clamp(64px,7vw,104px)}
+@media(max-width:760px){.ufeat{padding-bottom:28px}}
+.ufeat ~ .band.msvc:not(.rel){padding:clamp(76px,8.5vw,128px) 0}
+/* tighter service hero */
+.svhero .whin,.svhero.noform .whin{padding-top:clamp(28px,3.2vw,48px);padding-bottom:clamp(32px,3.6vw,52px)}
+@media(min-width:921px){.svhero .svpic{aspect-ratio:16/10;max-height:360px}.svhero .whtext .lede{margin-bottom:20px}.svhero .whbadges{margin-top:18px}}
+/* service hero v2 (trial on lockouts) */
+.sh2{position:relative;background:#151515;color:#fff;overflow:hidden}
+.sh2bg{position:absolute;inset:0}
+.sh2bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.sh2bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,14,.96) 0%,rgba(14,14,14,.88) 40%,rgba(14,14,14,.45) 75%,rgba(14,14,14,.25) 100%)}
+.sh2in{position:relative;z-index:1;padding-top:clamp(40px,4.5vw,68px);padding-bottom:clamp(40px,4.5vw,68px)}
+.sh2txt{max-width:640px}
+.sh2 .crumbs,.sh2 .crumbs a{color:#bbb}.sh2 .crumbs{margin-bottom:14px}
+.sh2 h1{color:#fff;font-size:clamp(34px,4.2vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px}
+.sh2 h1 .acc{color:var(--brand)}
+.sh2 .lede{color:#d6d6d6;font-size:clamp(16px,1.3vw,18px);margin:0 0 26px}
+.sh2 .btns{display:flex;flex-wrap:wrap}
+.sh2 .hboxes.hstat{margin:30px 0 0}
+@media(max-width:760px){.sh2bg::after{background:linear-gradient(180deg,rgba(14,14,14,.82),rgba(14,14,14,.94))}.sh2in{padding-top:28px;padding-bottom:32px}.sh2 .btns{flex-direction:column;align-items:stretch}.sh2 .hboxes.hstat{margin-top:24px}}
+.sh2 .hbtns{gap:12px}
+.sh2 .hbtns .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;min-height:56px;font-size:17px;font-weight:700;text-transform:none;letter-spacing:0;gap:10px;text-decoration:none}
+.sh2 .hbtns .btn.call{padding:0 28px}
+.sh2 .hbtns .btn.call svg{width:21px;height:21px;fill:#151515}
+.sh2 .hbtns .btn.hq2{background:#fff;color:#151515;border:1px solid #d9d9d9;padding:0 24px}
+.sh2 .hbtns .btn.hq2:hover{background:#f6f6f4}
+.sh2 .hq2 .tri{width:11px;height:11px;fill:#151515}
+@media(min-width:761px){
+.sh2bg{left:auto;right:0;width:min(52%,820px)}
+.sh2bg img{object-position:center}
+.sh2bg::after{background:linear-gradient(90deg,#151515 0%,rgba(21,21,21,.75) 22%,rgba(21,21,21,.25) 55%,rgba(21,21,21,0) 100%)}
+.sh2{background:radial-gradient(60% 120% at 70% 0%,rgba(248,161,27,.10),transparent 60%),#151515}
+}
+@media(min-width:761px){.sh2bg::after{background:linear-gradient(90deg,#151515 0%,#151515 4%,rgba(21,21,21,.7) 28%,rgba(21,21,21,.2) 60%,rgba(21,21,21,0) 100%)}}
+@media(min-width:761px){.sh2bg::after{background:linear-gradient(90deg,#151515 0%,#151515 4%,rgba(21,21,21,.85) 30%,rgba(21,21,21,.6) 60%,rgba(21,21,21,.5) 100%)}}
+@media(min-width:761px){
+.sh2{background:#151515}
+.sh2bg img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 25%,#000 60%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 25%,#000 60%)}
+.sh2bg::after{background:rgba(21,21,21,.55)}
+}
+/* USP bar under service hero (trial) */
+.whero.sv-usp{margin-bottom:0}
+.whero.sv-usp .whbadges{display:none}
+.whero.sv-usp .whin{padding-bottom:calc(clamp(32px,3.6vw,52px) + 72px)}
+.sv-usp + .ufeat{background:transparent;padding-bottom:8px}
+@media(max-width:760px){.whero.sv-usp .whin{padding-bottom:64px}}
+@media(max-width:920px){.dd:not(.open) .mega{display:none}}
+/* mobile: full-height homepage hero */
+@media(max-width:760px){
+.whero:not(.sv-usp):has(+ .ufeat) .whtop{min-height:80vh;min-height:80svh;display:flex;flex-direction:column;justify-content:center}
+.whero:not(.sv-usp):has(+ .ufeat) .whin.whf{padding-top:36px;padding-bottom:40px;width:100%}
+.whero:not(.sv-usp):has(+ .ufeat) h1{font-size:clamp(36px,10.5vw,46px);margin-bottom:18px}
+.whero:not(.sv-usp):has(+ .ufeat) .lede{margin-bottom:30px}
+.whero:not(.sv-usp):has(+ .ufeat) .hbtns{gap:12px}
+.whero:not(.sv-usp) + .ufeat ul{margin-top:0;top:0}
+.whero:not(.sv-usp) + .ufeat{padding-top:20px}
+}
+.ha2panel .tgrid a:hover{background:var(--brand);border-color:var(--brand);color:#151515}
+.ha2panel .tgrid a:hover svg{fill:#151515}
+.ha2panel .tgrid a:hover i{color:#151515}
+/* name + postcode on one row, bigger message box */
+.qrow2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.qrow2>div{display:flex;flex-direction:column;min-width:0}
+.qrow2 input{width:100%}
+.qf textarea{height:118px;min-height:96px}
+.quote textarea{min-height:200px}
+.qcard textarea{min-height:150px}
+.hbtns .btn.dq{display:none}
+@media(max-width:760px){
+.band.msvc:not(.rel):has(+ .mobq){padding-bottom:32px}
+.msvc + .band.mobq{background:#f7f6f3;padding:0 0 56px;margin:0}
+}
+@media(max-width:760px){.msvc + .band.mobq{border:0;padding-top:12px}.band.msvc:not(.rel):has(+ .mobq){border-bottom:0}}
+/* mobile: tighten gap between USP card and services */
+@media(max-width:760px){.whero:not(.sv-usp) + .ufeat{padding-bottom:0}.ufeat + .band.msvc:not(.rel){padding-top:44px}}
+/* town pages: homepage style (full-width alternating bands, no boxed sections) */
+.band.tprose,.band.thow,.band.tfaq{background:#fff}
+.band.tsvc{background:#f7f6f3;border-top:1px solid #ecebe7;border-bottom:1px solid #ecebe7}
+.band.tprose,.band.tsvc,.band.thow,.band.tfaq{padding:clamp(60px,7vw,104px) 0}
+.tprose .bx,.thow .howbox{background:none;box-shadow:none;border:0;padding:0;border-radius:0}
+.tprose .prose{max-width:860px}
+.tprose .prose h2{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.015em}
+.tprose .prose h2:first-child{margin-top:0}
+.tsvc .hcwide{margin-top:20px}
+.ufeat + .band.tprose{padding-top:clamp(48px,6vw,88px)}
+@media(max-width:760px){
+.band.tprose,.band.tsvc,.band.thow,.band.tfaq{padding:52px 0}
+.ufeat + .band.tprose{padding-top:36px}
+.tprose + .band.mobq{background:#fff;padding:0 0 52px;margin:0;border:0}
+.band.tprose:has(+ .mobq){padding-bottom:28px}
+}
+.ufeat:has(+ .tprose){background:#fff}
+/* town pages: services first */
+.ufeat + .band.tsvc{border-top:0;padding-top:clamp(64px,7vw,104px)}
+.tsvc .hcmore{margin-top:24px}
+@media(max-width:760px){
+.ufeat + .band.tsvc{padding-top:44px}
+.band.tsvc:has(+ .mobq){padding-bottom:32px;border-bottom:0}
+.tsvc + .band.mobq{background:#f7f6f3;padding:12px 0 56px;margin:0;border:0}
+}
+/* town text: richer layout (Swindon trial) */
+.band.tloc{background:#fff;padding:clamp(64px,7vw,104px) 0}
+.tl1{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
+.tl1 .ab3img{max-width:440px}
+.tl1t h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.02em;margin:4px 0 16px}
+.tl1t>p{color:var(--soft);margin:0 0 14px}
+.tl1t .ab3ticks{margin:22px 0 26px}
+.tl2{margin-top:clamp(56px,6vw,88px)}
+.tl2h{margin-bottom:24px}
+.tl2h h2{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.015em;margin:4px 0 0}
+.tjobs2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tjobs2 li{background:#f7f6f3;border:1px solid #ece8e0;border-radius:12px;padding:26px 24px}
+.tjobs2 h3{font-size:18px;margin:16px 0 8px;line-height:1.25}
+.tjobs2 p{margin:0;color:var(--soft);font-size:15px;line-height:1.55}
+.tjic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:10px;background:#fff3df;flex:none}
+.tjic svg{width:23px;height:23px;stroke:#b86a00;stroke-width:2.2}
+.tl3{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.tlp{border:1px solid #ece8e0;border-radius:12px;padding:26px 24px}
+.tlp h3{font-size:17px;margin:0 0 16px}
+.tareas,.tnear{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tareas li{background:#f7f6f3;border:1px solid #ece8e0;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.tnear a{display:inline-flex;align-items:center;gap:6px;border:1px solid #e3ded4;border-radius:8px;padding:8px 13px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;transition:background .15s,border-color .15s}
+.tnear a svg{width:15px;height:15px;fill:var(--brand)}
+.tnear a:hover{background:var(--brand);border-color:var(--brand)}
+.tnear a:hover svg{fill:#151515}
+.tsafe{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border-radius:10px;background:#151515;color:#fff;text-decoration:none}
+.tsafe b{display:block;font-size:15px}
+.tsafe small{color:#cfcac0;font-size:13.5px}
+.tsafe .tjic{background:rgba(248,161,27,.16)}
+.tsafe .tjic svg{stroke:var(--brand)}
+.tsafe:hover small{color:var(--brand)}
+@media(max-width:1000px){.tjobs2{grid-template-columns:1fr}.tl3{grid-template-columns:1fr}}
+@media(max-width:760px){.band.tloc{padding:52px 0}.tl1{grid-template-columns:1fr;gap:36px}.tl1 .ab3img{max-width:300px;justify-self:start}.tjobs2 li,.tlp{padding:20px 18px}}
+.tsvc + .band.mobq + .tloc{padding-top:clamp(64px,7vw,104px)}
+.tlp .tareas{background:none;padding:0;border:0;columns:auto;display:flex}.tl1t .eyebrow{color:#b86a00}
+/* areas + nearby: one card split in two, no stretched space */
+.tl3{gap:0;border:1px solid #ece8e0;border-radius:12px;overflow:hidden;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.tl3 .tlp{border:0;border-radius:0;padding:24px}
+.tl3 .tlp+.tlp{border-left:1px solid #ece8e0;background:#fcfbf9}
+@media(max-width:1000px){.tl3{grid-template-columns:1fr}.tl3 .tlp+.tlp{border-left:0;border-top:1px solid #ece8e0}}
+@media(max-width:760px){.tl3 .tlp{padding:20px 18px}}
+/* tighter section spacing (about 20% less) */
+.band.hbw,.band.hbd,.band.revc,.band.msvc:not(.rel),.band.habout{padding:clamp(48px,5.6vw,84px) 0}
+.band.abpg,.band.abstory,.band.abhow,.band.abwhy{padding:clamp(48px,5.6vw,84px) 0}
+.ufeat ~ .band.msvc:not(.rel){padding:clamp(60px,6.8vw,100px) 0}
+.band.tprose,.band.tsvc,.band.thow,.band.tfaq,.band.tloc{padding:clamp(48px,5.6vw,84px) 0}
+.ufeat + .band.tsvc{padding-top:clamp(52px,5.8vw,84px)}
+.tsvc + .band.mobq + .tloc{padding-top:clamp(52px,5.8vw,84px)}
+.band.rel{padding:clamp(32px,4vw,58px) 0}
+.revc + .cbanw{padding:clamp(40px,4.8vw,64px) 0}
+.absteps{margin-top:clamp(40px,4.8vw,64px);padding-top:clamp(36px,4.4vw,58px)}
+.tl2{margin-top:clamp(44px,4.8vw,70px)}
+@media(max-width:760px){
+.band.hbw,.band.hbd,.band.revc,.band.msvc:not(.rel),.band.habout,.band.abpg,.band.abstory,.band.abhow,.band.abwhy,.band.tprose,.band.tsvc,.band.thow,.band.tfaq,.band.tloc{padding-top:44px;padding-bottom:44px}
+.ufeat ~ .band.msvc:not(.rel),.ufeat + .band.tsvc{padding-top:40px}
+.band.msvc:not(.rel):has(+ .mobq),.band.tsvc:has(+ .mobq){padding-bottom:28px}
+.msvc + .band.mobq,.tsvc + .band.mobq{padding-bottom:48px}
+}
+.sv-usp .svpic::before{display:block;left:0;top:0;width:5px;height:100%}
+.sv-usp .svpic::before{width:6px}
+/* internal links: town job cards, service areas, further reading */
+.tjobs2 li{display:flex;flex-direction:column}
+.tjl{margin-top:auto;padding-top:14px;font-weight:600;font-size:14.5px;color:#b86a00;text-decoration:none}
+.tjl:hover{text-decoration:underline}
+.svareas{margin-top:36px;padding-top:28px;border-top:1px solid #ece8e0}
+.svareas h2{margin-top:0}
+.svareas .tnear{margin:14px 0 0}
+.prose .svareas ul.tnear{padding:0;list-style:none}
+.prose .svareas ul.tnear li{margin:0;padding:0}
+.prose .svareas ul.tnear li::before{display:none}
+.svareas .tnear a{text-decoration:none}
+.svall{margin-top:16px}
+.further{margin-top:24px;padding:14px 18px;background:#fff8ec;border-left:4px solid var(--brand);border-radius:6px}
+/* more posts row at the bottom of articles */
+.band.moreposts{background:#f7f6f3;border-top:1px solid #ecebe7;padding:clamp(48px,5.6vw,84px) 0}
+.moreposts .pgrid .scard2 h3{font-size:18px;line-height:1.25;margin:0 0 6px}
+.moreposts .hcmore{margin-top:24px}
+main .band.moreposts{padding:40px 0}
+.ab3img .logoph{background:#fff}.ab3img .logoph img{object-fit:contain;padding:6%;background:#fff}
+.whero .btn.call{text-transform:none;letter-spacing:0}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Locksmith", "@id": "https://www.cotswoldslockandsafe.co.uk/#business", "name": "Cotswolds Lock and Safe", "url": "https://www.cotswoldslockandsafe.co.uk/", "telephone": "+447403390493", "email": "contact@cotswoldslockandsafe.co.uk", "logo": "https://www.cotswoldslockandsafe.co.uk/assets/logo.png", "image": "https://www.cotswoldslockandsafe.co.uk/assets/og-image.png", "areaServed": ["Cotswolds", "Gloucestershire", "Wiltshire", "Oxfordshire", "Cirencester", "Swindon", "Witney", "Lechlade", "Highworth", "Royal Wootton Bassett", "Chippenham", "Faringdon", "Fairford", "Carterton", "Burford", "Cricklade", "Malmesbury", "Marlborough", "Wantage", "Tetbury", "Calne"], "description": "Family-run locksmith serving the Cotswolds for over 35 years."}, {"@type": "Service", "name": "Locksmith in Malmesbury", "serviceType": "Locksmith in Malmesbury", "url": "https://www.cotswoldslockandsafe.co.uk/malmesbury-locksmith/", "description": "Malmesbury locksmith covering SN16: lockouts, lock changes, uPVC repairs and safes. Family-run, no call-out charge. Call 07403 390493.", "provider": {"@id": "https://www.cotswoldslockandsafe.co.uk/#business"}, "areaServed": ["Malmesbury", "Malmesbury", "Crudwell", "Sherston", "Brokenborough", "Great Somerford", "Lea", "Charlton", "Hullavington"]}]}</script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
-<a class="brand" href="../" aria-label="Cotswolds Lock and Safe home"><img class="lg-l" src="../assets/logo.png" alt="Cotswolds Lock &amp; Safe" width="278" height="40"><img class="lg-d" src="../assets/logo-white.png" alt="" width="278" height="40"></a>
-<nav id="nav" aria-label="Main"><a href="../">Home</a><a href="../services/">Services</a><a href="../about/">About</a><a href="../locations/" aria-current=page>Locations</a><a href="../tips-and-advice/">Tips & Advice</a><a href="../contact/">Contact</a><a class="btn small" href="../contact/">Get a quote</a></nav>
-<a class="topcall" href="tel:07403390493" aria-label="Call 07403 390493"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>07403 390493</span></a>
+<header class="top tb"><div class="tb1"><div class="wrap">
+<span class="tbarea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Cotswolds, Gloucestershire, Wiltshire &amp; Oxfordshire</span></span>
+<a class="tbr" href="tel:07403390493"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>07403 390493</span></a>
+<a href="mailto:contact@cotswoldslockandsafe.co.uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span>contact@cotswoldslockandsafe.co.uk</span></a>
+</div></div>
+<div class="tb2"><div class="wrap">
+<a class="brand" href="../" aria-label="Cotswolds Lock and Safe home"><img class="tblogo" src="../assets/logo.png" alt="Cotswolds Lock &amp; Safe" width="278" height="40"></a>
+<nav id="nav" aria-label="Main"><a class="hm" href="../">Home</a><div class="dd"><a class="ddl" href="../services/">Services</a><button class="ddt" type="button" aria-expanded="false" aria-controls="mega" aria-label="Show services"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mega" id="mega"><div class="mcol"><p class="mh">Emergencies</p><a href="../locked-out/">Lockouts</a><a href="../burglary-repairs/">Burglary Repairs</a><a href="../lost-keys/">Lost or Stolen Keys</a><a href="../broken-key-extraction/">Broken Key Extraction</a></div><div class="mcol"><p class="mh">Locks and doors</p><a href="../door-lock-replacement/">Door Lock Replacement</a><a href="../upvc-lock-repair/">uPVC Lock Repair</a><a href="../garage-door-lock-repair/">Garage Door Lock Repair</a><a href="../digital-door-locks/">Digital Door Locks</a><a href="../master-keyed-systems/">Master Keyed Systems</a></div><div class="mcol"><p class="mh">Safes and key safes</p><a href="../safe-installations/">Safe Installation</a><a href="../safe-opening/">Safe Opening</a><a href="../key-safe-installation/">Key Safes</a></div><a class="mall" href="../services/">View all services &rarr;</a></div></div><a href="../about/">About</a><a href="../locations/" aria-current=page>Locations</a><a href="../tips-and-advice/">Tips & Advice</a><a href="../contact/">Contact</a></nav>
+<a class="tcall" href="tel:07403390493" aria-label="Call 07403 390493"><span class="tcn"><span class="tci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><span class="tcx"><small>Call us today</small><b>07403 390493</b></span></span></a>
 <button class="menu" aria-expanded="false" aria-controls="nav"><span></span>Menu</button>
-</div></header><main id="main"><section class="whero wh2"><div class="whtop"><div class="whbg"><img src="../images/hero-wide.jpg" alt="" fetchpriority="high"></div>
-<div class="wrap whin"><div class="whtext">
-<h1>Your local locksmith in Malmesbury</h1>
+</div></div>
+</header><main id="main"><section class="whero wh2"><div class="whtop"><div class="whbg"><img src="../images/about-fitting.jpg" alt="" fetchpriority="high"></div>
+<div class="wrap whin whf"><div class="whtext">
+<h1>Your local locksmith in <span class="acc">Malmesbury</span></h1>
 <p class="lede">Local locksmith services in Malmesbury and the north Wiltshire villages: lockouts, lock changes, uPVC repairs and safes. Family-run, with no call-out charge.</p>
-<div class="btns"><a class="btn call" href="tel:07403390493"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Call now: 07403 390493</span></a><a class="btn wghost dq" href="#quote">Get a free quote</a><a class="btn wghost mq" href="#quote-m">Get a free quote</a></div>
-<ul class="whbadges"><li><span class="wic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4c-3 0-5 2-5 5v2H8v2h2v3c0 1-.5 2-1.5 2.5V20H17v-2h-6c.6-.7 1-1.6 1-2.6V13h3v-2h-3V9c0-1.8 1.2-3 3-3 1 0 1.8.3 2.4.8l1.2-1.6C17.7 4.4 16.4 4 15 4z"/></svg></span><span>No call-out<br>charge</span></li><li><span class="wic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4z"/></svg></span><span>DBS checked &amp;<br>fully insured</span></li><li><span class="wic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6 3.5 2-1 1.7L11 13.7V6h2z"/></svg></span><span>35+ years<br>experience</span></li></ul>
-</div></div></div>
-<div class="wrap"><div class="whform hq" id="quote"><h2>Request your free quote</h2>
-<form class="wform" name="quote" method="POST" data-netlify="true" netlify-honeypot="company" action="/contact/thanks/">
+<div class="btns hbtns"><a class="btn call hcall" href="tel:07403390493"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Call now: 07403 390493</span></a><a class="btn hq2 dq" href="#quote">Get a free quote<svg class="tri" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 7.5 5 3 8.5z"/></svg></a><a class="btn hq2 mq" href="#quote-m">Get a free quote<svg class="tri" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 7.5 5 3 8.5z"/></svg></a></div>
+
+</div><div class="whform hq qx hf" id="quote">
+<div class="qxmain"><h2>Get a free quote</h2><p class="qxsub">Tell us what&#x27;s happened and we&#x27;ll get back to you with advice or a price.</p>
+<form class="qform" name="quote" method="POST" data-netlify="true" netlify-honeypot="company" action="/contact/thanks/">
 <input type="hidden" name="form-name" value="quote"><p class="hp"><label>Leave blank <input name="company"></label></p>
-<label class="sr" for="w-name">Name</label><input id="w-name" name="name" placeholder="Your name" required autocomplete="name">
-<label class="sr" for="w-email">Email</label><input id="w-email" name="email" type="email" placeholder="Your email" required autocomplete="email">
-<label class="sr" for="w-pc">Postcode</label><input id="w-pc" name="postcode" placeholder="Postcode" required autocomplete="postal-code" maxlength="10">
-<label class="sr" for="w-msg">How can we help?</label><textarea id="w-msg" name="message" rows="3" required placeholder="How can we help? Tell us what's happened, e.g. locked out, uPVC door won't lock, key snapped in the lock, or a safe you'd like fitted."></textarea>
-<div class="wfoot"><span>Prefer to talk? Call <a href="tel:07403390493">07403 390493</a>. No call-out charge.</span><button class="btn call" type="submit">Request a quote</button></div></form><p class="formnote" role="status"></p></div></div></section><section class="band"><div class="wrap"><div class="bx tsolo">
-<div class="prose"><h2>A trusted locksmith in Malmesbury</h2><p>We&#x27;re a family-run locksmith with more than 35 years&#x27; experience, covering Malmesbury and the north Wiltshire villages around it.</p>
-<h2>Homes and businesses in Malmesbury</h2><p>Malmesbury is a historic hilltop town built around its abbey, with old stone houses and cottages in the centre and newer homes on the outskirts. The surrounding villages are mostly rural, with farmhouses, barn conversions and outbuildings. We handle everything from traditional mortice locks to modern composite doors and garage and outbuilding security.</p>
-<h2>Common locksmith jobs in Malmesbury</h2><ul class="tjobs"><li><strong>Rural and outbuilding security.</strong> Locks for garages, barns, workshops and outbuildings.</li><li><strong>Mortice lock upgrades.</strong> BS 3621 locks for timber doors on older homes, to meet insurance requirements.</li><li><strong>Safes.</strong> Home and business safes supplied and fitted, including insurance-approved models.</li></ul>
-<p class="tnearp">We also cover nearby towns: <a href="../chippenham-locksmith/">locksmith in Chippenham</a>, <a href="../tetbury-locksmith/">locksmith in Tetbury</a>, <a href="../royal-wootton-bassett-locksmith/">locksmith in Royal Wootton Bassett</a>, <a href="../cirencester-locksmith/">locksmith in Cirencester</a>.</p></div>
-</div></div></section>
+<div class="qrow2"><div class="qf"><label class="sr" for="w-name">Name</label><input id="w-name" name="name" required autocomplete="name" placeholder="Name*"></div><div class="qf"><label class="sr" for="w-pc">Postcode</label><input id="w-pc" name="postcode" required autocomplete="postal-code" maxlength="10" placeholder="Postcode*"></div></div>
+<div class="qf"><label class="sr" for="w-email">Email</label><input id="w-email" name="email" type="email" required autocomplete="email" placeholder="Email*"></div>
+<div class="qf"><label class="sr" for="w-msg">How can we help?</label><textarea id="w-msg" name="message" rows="4" required placeholder="How can we help?*"></textarea></div>
+
+<div class="qff"><button class="btn call qsub2" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.2 21 3.5l-4.6 17.3-5.2-5.6 6-7.7-8 6.4z"/></svg><span>Submit</span></button></div></form><p class="formnote" role="status"></p></div></div></div></div>
+</section><section class="ufeat"><div class="wrap"><h2 class="sr">Why choose us</h2><ul><li><span class="ufic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 6.5A4 4 0 0 0 8.5 8.5V20H17M6 13h8"/></svg></span><div><h3>No call&#8209;out charge</h3><p>You only pay for the work we do, never just for us turning up.</p></div></li><li><span class="ufic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/></svg></span><div><h3>DBS checked &amp; insured</h3><p>Trained, vetted locksmiths you can trust in your home.</p></div></li><li><span class="ufic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><div><h3>35+ years&#x27; experience</h3><p>Local and family-run. You speak to us, never a call centre.</p></div></li><li><span class="ufic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><div><h3>Repair before replace</h3><p>Honest advice and a clear price before any work starts.</p></div></li></ul></div></section><section class="band tsvc"><div class="wrap">
+<div class="mhead"><h2>Locksmith services in Malmesbury</h2><p>Everything from emergency lockouts to safes and security upgrades, for homes and businesses in Malmesbury.</p></div>
+<div class="hgrid noic"><a class="hcard" href="../locked-out/"><div class="hctx"><span class="hcic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M3 21h15"/><circle cx="13" cy="12" r="1"/><path d="M19 8v6M17 12l2 2 2-2"/></svg></span><h3>Lockouts</h3><p>Fast, non-destructive entry when you&#x27;re locked out of your home or business.</p><span class="hcm">Learn more &rarr;</span></div><div class="ph hcph"><img src="../images/lockout-yale.jpg" alt="A brass Yale night latch on a dark green front door" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></div></a><a class="hcard" href="../upvc-lock-repair/"><div class="hctx"><span class="hcic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="19" rx="1.5"/><path d="M13 9h6a1.5 1.5 0 0 1 0 3h-6"/><circle cx="10" cy="16" r="1.2"/></svg></span><h3>uPVC Lock Repair</h3><p>Repairs for uPVC doors that won&#x27;t lock, are jammed, or have loose handles.</p><span class="hcm">Learn more &rarr;</span></div><div class="ph hcph"><img src="../images/upvc-door-locks.webp" alt="A white uPVC door handle and euro cylinder lock" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></div></a><a class="hcard" href="../door-lock-replacement/"><div class="hctx"><span class="hcic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 15v2.5"/></svg></span><h3>Door Lock Replacement</h3><p>New locks to improve security, upgrade old hardware or restore peace of mind after lost or stolen keys.</p><span class="hcm">Learn more &rarr;</span></div><div class="ph hcph"><img src="../images/front-door-lock-repair.jpg" alt="A high-security cylinder lock on a black front door" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></div></a><a class="hcard" href="../lost-keys/"><div class="hctx"><span class="hcic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l2.5 2.5M14.5 8.5 17 11"/></svg></span><h3>Lost or Stolen Keys</h3><p>Fast lock changes, rekeying and replacement keys so old keys no longer work.</p><span class="hcm">Learn more &rarr;</span></div><div class="ph hcph"><img src="../images/keys.jpg" alt="A bunch of house keys on a table" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></div></a><a class="hcard" href="../safe-installations/"><div class="hctx"><span class="hcic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="16" rx="2"/><circle cx="11" cy="11.5" r="3.5"/><path d="M17 9v5M6 19.5V21M18 19.5V21"/></svg></span><h3>Safe Installation</h3><p>Safes fitted properly, so your valuables stay protected and easy for you to reach.</p><span class="hcm">Learn more &rarr;</span></div><div class="ph hcph"><img src="../images/safe-installation.jpg" alt="A black Yale keypad safe fitted in a cabinet" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></div></a><a class="hcard" href="../safe-opening/"><div class="hctx"><span class="hcic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="16" rx="2"/><circle cx="12" cy="11.5" r="4"/><path d="M12 7.5v2M12 13.5v2M8 11.5h2M14 11.5h2"/></svg></span><h3>Safe Opening</h3><p>Safes opened after lost keys, forgotten codes or faulty locks, with minimal damage.</p><span class="hcm">Learn more &rarr;</span></div><div class="ph hcph"><img src="../images/safe-opening.jpg" alt="A black keypad safe with its door open" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></div></a></div><div class="hcmore"><a class="btn hcmorebtn" href="../services/">View all services <span aria-hidden="true">&rarr;</span></a></div></div></section>
 <section class="band mobq" id="quote-m"><div class="wrap"><form class="quote qcard" name="quote" method="POST" data-netlify="true" netlify-honeypot="company" action="/contact/thanks/">
-<p class=qh>Request a free quote</p><p class=qsub>Fill in the form and we&#x27;ll get back to you. In a hurry? Call 07403 390493.</p>
+<p class=qh>Get a free quote</p><p class=qsub>Fill in the form and we&#x27;ll get back to you. In a hurry? Call 07403 390493.</p>
 <input type="hidden" name="form-name" value="quote"><p class="hp"><label>Leave blank <input name="company"></label></p>
-<label for="f-name1m">Name</label><input id="f-name1m" name="name" required autocomplete="name">
+<div class="qrow2"><div><label for="f-name1m">Name</label><input id="f-name1m" name="name" required autocomplete="name"></div>
+<div><label for="f-pc1m">Postcode</label><input id="f-pc1m" name="postcode" required autocomplete="postal-code" autocapitalize="characters" maxlength="10"></div></div>
 <label for="f-email1m">Email</label><input id="f-email1m" name="email" type="email" required autocomplete="email">
-<label for="f-pc1m">Postcode</label><input id="f-pc1m" name="postcode" required autocomplete="postal-code" autocapitalize="characters" maxlength="10">
-<label for="f-msg1m">Message</label><textarea id="f-msg1m" name="message" rows="3" required placeholder="Tell us what you need help with"></textarea>
-<button class="btn call" type="submit">Send my request</button><p class="formnote" role="status">For emergencies, please call 07403 390493.</p>
+<label for="f-msg1m">Message</label><textarea id="f-msg1m" name="message" rows="5" required placeholder="Tell us what you need help with"></textarea>
+
+<button class="btn call" type="submit">Send my request</button><p class="formnote" role="status"></p>
 </form></div></section>
-<section class="band"><div class="wrap"><div class="bx"><h2 class="ctr">Locksmith services in Malmesbury</h2>
-<p class="ctr svlede">Everything from emergency lockouts to safes and security upgrades, for homes and businesses in Malmesbury.</p>
-<div class="sgrid"><a class="scard2" href="../door-lock-replacement/"><div class="ph"><img src="../images/front-door-lock-repair.jpg" alt="A high-security cylinder lock on a black front door" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div><h3>Door Lock Replacement</h3><p>New locks to improve security, upgrade old hardware or restore peace of mind after lost or stolen keys.</p><span class="more2">View service &rarr;</span></div></a><a class="scard2" href="../safe-installations/"><div class="ph"><img src="../images/safe-installation.jpg" alt="A black Yale keypad safe fitted in a cabinet" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div><h3>Safe Installation</h3><p>Safes fitted properly, so your valuables stay protected and easy for you to reach.</p><span class="more2">View service &rarr;</span></div></a><a class="scard2" href="../lost-keys/"><div class="ph"><img src="../images/keys.jpg" alt="A bunch of house keys on a table" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div><h3>Lost or Stolen Keys</h3><p>Fast lock changes, rekeying and replacement keys so old keys no longer work.</p><span class="more2">View service &rarr;</span></div></a><a class="scard2" href="../digital-door-locks/"><div class="ph"><img src="../images/yale-smart-lock.jpg" alt="An electronic smart lock on a grey door frame" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div><h3>Digital Door Locks</h3><p>Keypad, smart and keyless locks for homes, offices and rentals.</p><span class="more2">View service &rarr;</span></div></a><a class="scard2" href="../locked-out/"><div class="ph"><img src="../images/lockouts.jpg" alt="Keys hanging from the lock of a front door" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div><h3>Lockouts</h3><p>Fast, non-destructive entry when you&#x27;re locked out of your home or business.</p><span class="more2">View service &rarr;</span></div></a><a class="scard2" href="../garage-door-lock-repair/"><div class="ph"><img src="../images/garage-door-lock-repair.jpg" alt="A brick garage with an up-and-over door" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div><h3>Garage Door Lock Repair</h3><p>Repairs for jammed, seized or broken garage door locks and handles.</p><span class="more2">View service &rarr;</span></div></a><a class="scard2" href="../broken-key-extraction/"><div class="ph"><img src="../images/key-extraction.jpg" alt="A key in a euro cylinder lock" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div><h3>Broken Key Extraction</h3><p>Snapped or stuck keys removed safely, without damaging your lock.</p><span class="more2">View service &rarr;</span></div></a><a class="scard2" href="../upvc-lock-repair/"><div class="ph"><img src="../images/upvc-door-locks.webp" alt="A white uPVC door handle and euro cylinder lock" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div><h3>uPVC Lock Repair</h3><p>Repairs for uPVC doors that won&#x27;t lock, are jammed, or have loose handles.</p><span class="more2">View service &rarr;</span></div></a><a class="scard2" href="../key-safe-installation/"><div class="ph"><img src="../images/key-safe.jpg" alt="A wall-mounted key safe" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div><h3>Key Safes</h3><p>Key safes supplied and fitted for carers, guests and trusted visitors.</p><span class="more2">View service &rarr;</span></div></a><a class="scard2" href="../safe-opening/"><div class="ph"><img src="../images/safe-opening.jpg" alt="A black keypad safe with its door open" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div><h3>Safe Opening</h3><p>Safes opened after lost keys, forgotten codes or faulty locks, with minimal damage.</p><span class="more2">View service &rarr;</span></div></a><a class="scard2" href="../master-keyed-systems/"><div class="ph"><img src="../images/master-keys.jpg" alt="A pile of cut keys" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div><h3>Master Keyed Systems</h3><p>One key for the doors you need, with clear access levels for everyone else.</p><span class="more2">View service &rarr;</span></div></a><a class="scard2 scall" href="tel:07403390493"><div><span class="scic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><h3>Not sure what you need?</h3><p>Call us and we'll talk it through. No call-out charge.</p><span class="btn call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Call 07403 390493</span></span></div></a></div></div></div></section>
-<section class="band"><div class="wrap"><div class="howbox"><p class="eyebrow ctr">Simple and straightforward</p><h2 class="ctr">How we work in Malmesbury</h2><div class="steps4"><div><span class="bign">1</span><h3>Get in touch</h3><p>Call us or send an enquiry. Tell us about the door, lock or safe and what's gone wrong.</p></div><div><span class="bign">2</span><h3>Honest quote</h3><p>We explain the problem and give you a clear, upfront price before any work starts.</p></div><div><span class="bign">3</span><h3>Expert work</h3><p>We fix it on the spot where we can, using non-destructive methods wherever possible.</p></div><div><span class="bign">4</span><h3>Checked and tidy</h3><p>We test everything works smoothly and leave your property secure and tidy.</p></div></div></div></div></section>
-<section class="band revband"><div class="wrap revwrap"><div class="revintro"><p class="eyebrow">Reviews from Google</p><h2>What our customers say</h2><div class="rbig"><span class="rstars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg></span></div><p>Real reviews from local customers, posted on our Google Business Profile.</p><a class="btn call" href="https://www.google.com/maps/search/?api=1&query=Cotswolds+Lock+and+Safe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><span>Read our reviews on Google</span></a></div><div class="rgrid"><figure class="rcard"><div class="rtop"><span class="rstars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg></span><svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></div><blockquote class="clamp"><p>I recently lost the keys to my patio door and needed a locksmith urgently. The service was excellent from start to finish. They arrived promptly, explained the options clearly, and fitted a brand-new lock quickly and professionally.</p><p>The work was completed to a high standard, the price was fair, and everything was left clean and tidy. The new lock works perfectly and has given me peace of mind. Friendly, reliable, and efficient service – I would highly recommend them to anyone needing a locksmith.</p></blockquote><button class="rmore" type="button" aria-expanded="false">Read more</button><figcaption><span class="ravatar" aria-hidden="true">S</span><span><strong>Sarah C.</strong><small>Lost patio door keys</small></span></figcaption></figure><figure class="rcard"><div class="rtop"><span class="rstars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg></span><svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></div><blockquote class="clamp"><p>Had an issue with the locking mechanism on my UPVC front door, which meant not only was it secured by only one bar instead of 5, we couldn’t open it from outside.</p><p>Having already tried 5 other window/door suppliers who either weren’t interested or couldn’t come out for almost a month, I finally found Nigel of Cotswolds Lock and Safe.</p><p>Not only was he able and willing to come out within the hour, he did exactly that, fixed the door and his fee was very reasonable. I wasn’t home but my wife found Nigel to be thoroughly professional and a genuinely nice person.</p><p>Very pleased with the service he provided and will be keeping hold of his details for sure.</p></blockquote><button class="rmore" type="button" aria-expanded="false">Read more</button><figcaption><span class="ravatar" aria-hidden="true">A</span><span><strong>Andy S.</strong><small>uPVC front door repair</small></span></figcaption></figure><figure class="rcard"><div class="rtop"><span class="rstars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg></span><svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></div><blockquote class=""><p>Wow, fantastic response, organised a visit to come out, and knew what would be needed from my description of our issue. A very polite young man, clean worker and most importantly we now have a working front door, and I have a happy husband, LadyG</p></blockquote><figcaption><span class="ravatar" aria-hidden="true">L</span><span><strong>Linda G.</strong><small>Front door lock repair</small></span></figcaption></figure><figure class="rcard"><div class="rtop"><span class="rstars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg></span><svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></div><blockquote class=""><p>Fantastic service from Nigel! Arrived within a few days of calling, was prompt, polite and efficient, did the job with no mess at all and gave extremely good advice. Will do jobs other locksmiths won’t touch. Would highly recommend.</p></blockquote><figcaption><span class="ravatar" aria-hidden="true">C</span><span><strong>Clare C.</strong><small>Locksmith visit</small></span></figcaption></figure></div></div></section>
-<section class="band"><div class="wrap narrowfaq"><h2 class="ctr">Malmesbury locksmith FAQs</h2><div class="faq"><details open><summary>Do you charge a call-out fee in Malmesbury?</summary><p>No. There's no call-out charge anywhere in Malmesbury or the surrounding area. You only pay for the work we do, and we'll give you a clear price before we start.</p></details><details><summary>Can you help if I&#x27;m locked out in Malmesbury?</summary><p>Yes. We handle <a href="../locked-out/">emergency lockouts</a> for homes, businesses and garages across Malmesbury, using non-destructive entry wherever possible so your lock and door aren't damaged.</p></details><details><summary>Do you cover Sherston and Crudwell?</summary><p>Yes. We cover Sherston, Crudwell, Brokenborough, the Somerfords, Lea, Charlton and Hullavington.</p></details><details><summary>Can you secure a garage or outbuilding?</summary><p>Yes. We repair and replace garage door locks and fit stronger locks on sheds, barns and workshops.</p></details><details><summary>Do you fit safes and key safes in Malmesbury?</summary><p>Yes. We supply and fit home, business and insurance-approved safes, see <a href="../safe-installations/">safe installation</a>, and we fit <a href="../key-safe-installation/">key safes</a> for carers, family and holiday lets.</p></details><details><summary>Are your Malmesbury locksmiths vetted?</summary><p>Yes. All of our locksmiths are members of the Master Locksmiths Association (MLA), DBS checked and fully insured. We're a family-run local business, not a call centre.</p></details></div></div></section>
-<section class="cbanw"><div class="wrap"><div class="cban"><div class="pbg"><img src="../images/hero-alt.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+<section class="band tloc"><div class="wrap">
+<div class="tl1"><div class="ab3img"><span class="ab3ring" aria-hidden="true"></span><div class="ab3ph"><img src="../images/town-malmesbury.jpg" alt="Malmesbury on its hilltop at sunset, with the abbey above the rooftops" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></div></div>
+<div class="tl1t"><p class="eyebrow">Your local locksmith</p><h2>Family-run locksmiths covering <span class="acc">Malmesbury</span></h2>
+<p>We&#x27;re a family-run locksmith with more than 35 years&#x27; experience, covering Malmesbury and the north Wiltshire villages around it.</p><p>Malmesbury is a historic hilltop town built around its abbey, with old stone houses and cottages in the centre and newer homes on the outskirts. The surrounding villages are mostly rural, with farmhouses, barn conversions and outbuildings. We handle everything from traditional mortice locks to modern composite doors and garage and outbuilding security.</p>
+<ul class="ab3ticks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.7 14.3 3.4 10l1.4-1.4 2.9 2.9 7.5-7.5 1.4 1.4z"/></svg>No call-out charge</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.7 14.3 3.4 10l1.4-1.4 2.9 2.9 7.5-7.5 1.4 1.4z"/></svg>A price before we start</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.7 14.3 3.4 10l1.4-1.4 2.9 2.9 7.5-7.5 1.4 1.4z"/></svg>DBS checked &amp; insured</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.7 14.3 3.4 10l1.4-1.4 2.9 2.9 7.5-7.5 1.4 1.4z"/></svg>Family-run, not a call centre</li></ul><a class="btn call" href="tel:07403390493"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Call now: 07403 390493</span></a></div></div>
+<div class="tl2"><div class="tl2h"><p class="eyebrow">What we do here</p><h2>Common locksmith jobs in Malmesbury</h2></div><ul class="tjobs2"><li><span class="tjic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span><h3>Rural and outbuilding security</h3><p>Locks for garages, barns, workshops and outbuildings.</p><a class="tjl" href="../garage-door-lock-repair/">Garage Door Lock Repair &rarr;</a></li><li><span class="tjic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></span><h3>Mortice lock upgrades</h3><p>BS 3621 locks for timber doors on older homes, to meet insurance requirements.</p><a class="tjl" href="../door-lock-replacement/">Door Lock Replacement &rarr;</a></li><li><span class="tjic"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 8h3M8 12h3M8 16h3"/></svg></span><h3>Safes</h3><p>Home and business safes supplied and fitted, including insurance-approved models.</p><a class="tjl" href="../safe-installations/">Safe Installation &rarr;</a></li></ul></div>
+<div class="tl3"><div class="tlp"><h3>Areas we cover in and around Malmesbury</h3><ul class="tareas"><li>Malmesbury</li><li>Crudwell</li><li>Sherston</li><li>Brokenborough</li><li>Great Somerford</li><li>Lea</li><li>Charlton</li><li>Hullavington</li></ul></div>
+<div class="tlp"><h3>Nearby towns we cover</h3><ul class="tnear"><li><a href="../chippenham-locksmith/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Chippenham</span></a></li><li><a href="../tetbury-locksmith/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Tetbury</span></a></li><li><a href="../royal-wootton-bassett-locksmith/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Royal Wootton Bassett</span></a></li><li><a href="../cirencester-locksmith/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Cirencester</span></a></li></ul></div></div>
+</div></section>
+<section class="band revc" id="reviews"><div class="wrap"><div class="rvhead"><p class="eyebrow">Reviews from Google</p><h2>What our customers say</h2><p>Real reviews from local customers, posted on our Google Business Profile.</p><span class="rvrule"></span></div><div class="rcar"><button class="rarr prev" type="button" aria-label="Previous reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><div class="rtrack"><figure class="rcard"><div class="rtop"><span class="rstars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg></span><svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></div><blockquote class="clamp"><p>I recently lost the keys to my patio door and needed a locksmith urgently. The service was excellent from start to finish. They arrived promptly, explained the options clearly, and fitted a brand-new lock quickly and professionally.</p><p>The work was completed to a high standard, the price was fair, and everything was left clean and tidy. The new lock works perfectly and has given me peace of mind. Friendly, reliable, and efficient service – I would highly recommend them to anyone needing a locksmith.</p></blockquote><button class="rmore" type="button" aria-haspopup="dialog">Read more</button><figcaption><span class="ravatar" aria-hidden="true">S</span><span><strong>Sarah C.</strong><small>Lost patio door keys</small></span></figcaption></figure><figure class="rcard"><div class="rtop"><span class="rstars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg></span><svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></div><blockquote class="clamp"><p>Had an issue with the locking mechanism on my UPVC front door, which meant not only was it secured by only one bar instead of 5, we couldn’t open it from outside.</p><p>Having already tried 5 other window/door suppliers who either weren’t interested or couldn’t come out for almost a month, I finally found Nigel of Cotswolds Lock and Safe.</p><p>Not only was he able and willing to come out within the hour, he did exactly that, fixed the door and his fee was very reasonable. I wasn’t home but my wife found Nigel to be thoroughly professional and a genuinely nice person.</p><p>Very pleased with the service he provided and will be keeping hold of his details for sure.</p></blockquote><button class="rmore" type="button" aria-haspopup="dialog">Read more</button><figcaption><span class="ravatar" aria-hidden="true">A</span><span><strong>Andy S.</strong><small>uPVC front door repair</small></span></figcaption></figure><figure class="rcard"><div class="rtop"><span class="rstars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg></span><svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></div><blockquote class="clamp"><p>Wow, fantastic response, organised a visit to come out, and knew what would be needed from my description of our issue. A very polite young man, clean worker and most importantly we now have a working front door, and I have a happy husband, LadyG</p></blockquote><button class="rmore" type="button" aria-haspopup="dialog">Read more</button><figcaption><span class="ravatar" aria-hidden="true">L</span><span><strong>Linda G.</strong><small>Front door lock repair</small></span></figcaption></figure><figure class="rcard"><div class="rtop"><span class="rstars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg></span><svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></div><blockquote class="clamp"><p>Fantastic service from Nigel! Arrived within a few days of calling, was prompt, polite and efficient, did the job with no mess at all and gave extremely good advice. Will do jobs other locksmiths won’t touch. Would highly recommend.</p></blockquote><button class="rmore" type="button" aria-haspopup="dialog">Read more</button><figcaption><span class="ravatar" aria-hidden="true">C</span><span><strong>Clare C.</strong><small>Locksmith visit</small></span></figcaption></figure></div><button class="rarr next" type="button" aria-label="Next reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><div class="rvcta"><a class="rvlink" href="https://search.google.com/local/reviews?placeid=ChIJcUm9cPjMdkgRLSHMsyjwBh0" target="_blank" rel="noopener">Read all our reviews on Google <span aria-hidden="true">&rarr;</span></a></div><dialog class="rdlg" aria-label="Customer review"><button class="rdx" type="button" aria-label="Close">&times;</button><div class="rdb"></div></dialog></div></section>
+<section class="band tfaq"><div class="wrap narrowfaq"><h2 class="ctr">Malmesbury locksmith FAQs</h2><div class="faq"><details open><summary>Do you charge a call-out fee in Malmesbury?</summary><p>No. There's no call-out charge anywhere in Malmesbury or the surrounding area. You only pay for the work we do, and we'll give you a clear price before we start.</p></details><details><summary>Can you help if I&#x27;m locked out in Malmesbury?</summary><p>Yes. We handle <a href="../locked-out/">emergency lockouts</a> for homes, businesses and garages across Malmesbury, using non-destructive entry wherever possible so your lock and door aren't damaged.</p></details><details><summary>Do you cover Sherston and Crudwell?</summary><p>Yes. We cover Sherston, Crudwell, Brokenborough, the Somerfords, Lea, Charlton and Hullavington.</p></details><details><summary>Can you secure a garage or outbuilding?</summary><p>Yes. We repair and replace garage door locks and fit stronger locks on sheds, barns and workshops.</p></details><details><summary>Do you fit safes and key safes in Malmesbury?</summary><p>Yes. We supply and fit home, business and insurance-approved safes, see <a href="../safe-installations/">safe installation</a>, and we fit <a href="../key-safe-installation/">key safes</a> for carers, family and holiday lets.</p></details><details><summary>Are your Malmesbury locksmiths vetted?</summary><p>Yes. All of our locksmiths are DBS checked and fully insured. We're a family-run local business, not a call centre.</p></details></div></div></section>
+<section class="cbanw"><div class="wrap"><div class="cban"><div class="pbg"><img src="../images/hero-alt.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
 <div class="cbt"><h2>Need a locksmith in Malmesbury?</h2><p>Call us or send a message. Local, DBS checked and fully insured, with no call-out charge.</p>
 <div class="btns"><a class="btn call" href="tel:07403390493"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Call 07403 390493</span></a><a class="btn white" href="../contact/">Get a quote</a></div></div></div></div></section></main><footer class="foot"><div class="wrap fgrid">
 <div><a class="brand" href="../"><img src="../assets/logo-white.png" alt="Cotswolds Lock &amp; Safe" width="306" height="44" loading="lazy"></a>
 <p>Family-run locksmiths serving the Cotswolds, Gloucestershire, Wiltshire and Oxfordshire for over 35 years.</p></div>
-<div><h3>Contact us</h3><ul><li>Call: <a href="tel:07403390493">07403 390493</a></li><li>Email: <a href="mailto:contact@cotswoldslockandsafe.co.uk">contact@cotswoldslockandsafe.co.uk</a></li><li><a class="frev" href="https://www.google.com/maps/search/?api=1&query=Cotswolds+Lock+and+Safe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><span>Read our reviews on Google</span></a></li></ul></div>
-<div><h3>Our services</h3><ul><li><a href="../locked-out/">Lockouts</a></li><li><a href="../safe-installations/">Safe Installation</a></li><li><a href="../upvc-lock-repair/">uPVC Lock Repair</a></li><li><a href="../garage-door-lock-repair/">Garage Door Lock Repair</a></li><li><a href="../services/">View all services</a></li></ul></div>
+<div><h3>Contact us</h3><ul><li>Call: <a href="tel:07403390493">07403 390493</a></li><li>Email: <a href="mailto:contact@cotswoldslockandsafe.co.uk">contact@cotswoldslockandsafe.co.uk</a></li><li><a class="frev" href="https://search.google.com/local/reviews?placeid=ChIJcUm9cPjMdkgRLSHMsyjwBh0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><span>Read our reviews on Google</span></a></li></ul></div>
+<div><h3>Our services</h3><ul><li><a href="../locked-out/">Lockouts</a></li><li><a href="../burglary-repairs/">Burglary Repairs</a></li><li><a href="../safe-installations/">Safe Installation</a></li><li><a href="../upvc-lock-repair/">uPVC Lock Repair</a></li><li><a href="../garage-door-lock-repair/">Garage Door Lock Repair</a></li><li><a href="../services/">View all services</a></li></ul></div>
 <div><h3>Areas</h3><ul><li><a href="../swindon-locksmith/">Swindon locksmith</a></li><li><a href="../cirencester-locksmith/">Cirencester locksmith</a></li><li><a href="../witney-locksmith/">Witney locksmith</a></li><li><a href="../chippenham-locksmith/">Chippenham locksmith</a></li><li><a href="../lechlade-locksmith/">Lechlade locksmith</a></li><li><a href="../locations/">All locations</a></li></ul></div>
 </div><div class="wrap legal"><span>&copy; 2026 Cotswolds Lock and Safe. All rights reserved.</span><span class="llinks"><a href="../privacy/">Privacy &amp; cookies</a><a href="#" class="cksettings">Cookie settings</a></span></div></footer>
 <div class="ckb" id="ckb" role="dialog" aria-live="polite" aria-label="Cookie preferences" hidden><div class="ckin">
 <p><strong>Cookies on this site.</strong> We'd like to use analytics cookies to see how people use our website and to measure our adverts, so we can improve them. They're only set if you accept. <a href="../privacy/">Privacy &amp; cookies</a></p>
-<div class="ckbtns"><button type="button" class="btn call" data-ck="granted">Accept cookies</button><button type="button" class="btn dark" data-ck="denied">Reject cookies</button></div></div></div><script>{const b=document.querySelector('.menu'),n=document.getElementById('nav');
-b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));n.classList.toggle('open',!o)});
-document.querySelectorAll('.rcar').forEach(c=>{const t=c.querySelector('.rtrack'),p=c.querySelector('.prev'),n=c.querySelector('.next');if(!p||!n)return;const st=()=>{p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4};const go=d=>t.scrollBy({left:d*(t.firstElementChild.offsetWidth+18),behavior:'smooth'});p.onclick=()=>go(-1);n.onclick=()=>go(1);t.addEventListener('scroll',st,{passive:true});st()});document.querySelectorAll('.rmore').forEach(m=>m.addEventListener('click',()=>{const q=m.previousElementSibling,o=q.classList.toggle('clamp');m.textContent=o?'Read more':'Show less';m.setAttribute('aria-expanded',String(!o))}));document.querySelectorAll('form[data-netlify]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const b=f.querySelector('button[type=submit]');if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Sending...'}
+<div class="ckbtns"><button type="button" class="btn call" data-ck="granted">Accept cookies</button><button type="button" class="btn dark" data-ck="denied">Reject cookies</button></div></div></div><script>{const L=[...document.querySelectorAll('img[loading=lazy]')];
+L.forEach(i=>{if(i.complete)return;i.classList.add('fi');const s=()=>i.classList.add('in');i.addEventListener('load',s,{once:true});i.addEventListener('error',s,{once:true})});
+const c=navigator.connection;if(!(c&&c.saveData)){const go=()=>setTimeout(()=>L.forEach(i=>{i.loading='eager'}),200);document.readyState==='complete'?go():addEventListener('load',go,{once:true})}}</script><script>{const b=document.querySelector('.menu'),n=document.getElementById('nav');
+b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));n.classList.toggle('open',!o)});document.querySelectorAll('.ddt').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();const dd=t.closest('.dd'),o=dd.classList.toggle('open');t.setAttribute('aria-expanded',String(o))}));document.addEventListener('click',e=>{document.querySelectorAll('.dd.open').forEach(dd=>{if(!dd.contains(e.target)){dd.classList.remove('open');dd.querySelector('.ddt').setAttribute('aria-expanded','false')}})});
+document.querySelectorAll('.rcar').forEach(c=>{const t=c.querySelector('.rtrack'),p=c.querySelector('.prev'),n=c.querySelector('.next');if(!p||!n)return;const st=()=>{p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4};const go=d=>t.scrollBy({left:d*(t.firstElementChild.offsetWidth+18),behavior:'smooth'});p.onclick=()=>go(-1);n.onclick=()=>go(1);t.addEventListener('scroll',st,{passive:true});st()});const rfit=()=>document.querySelectorAll('.rmore').forEach(m=>{const q=m.previousElementSibling;if(q.classList.contains('clamp'))m.hidden=q.scrollHeight<=q.clientHeight+2});rfit();addEventListener('load',rfit);addEventListener('resize',rfit);document.querySelectorAll('.rmore').forEach(m=>m.addEventListener('click',()=>{const c=m.closest('.rcard'),g=document.querySelector('.rdlg');if(!g)return;const b=g.querySelector('.rdb');b.innerHTML='';const x=c.cloneNode(true);x.querySelector('.rmore').remove();x.querySelector('blockquote').classList.remove('clamp');b.append(x);g.showModal()}));document.querySelectorAll('.rdlg').forEach(g=>{g.querySelector('.rdx').onclick=()=>g.close();g.addEventListener('click',e=>{if(e.target===g)g.close()})});document.querySelectorAll('form[data-netlify]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const b=f.querySelector('button[type=submit]');if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Sending...'}
 const done=()=>{const m=document.createElement('div');m.className='fdone';m.setAttribute('role','status');m.tabIndex=-1;m.innerHTML="<span class=\"fdic\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M7.7 14.3 3.4 10l1.4-1.4 2.9 2.9 7.5-7.5 1.4 1.4z\"/></svg></span><p><strong>Your message has been received and we will get back to you shortly.</strong></p><p>If you require immediate assistance, please give us a call.</p><a class=\"btn call\" href=\"tel:07403390493\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z\"/></svg><span>Call 07403 390493</span></a>";f.parentNode.querySelectorAll(':scope>h2,:scope>p:not(.formnote)').forEach(e=>e.remove());f.replaceWith(m);const n=m.parentNode.querySelector('.formnote');if(n)n.remove();m.focus()};
 if(false){done();return}
 fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(!r.ok)throw 0;done()}).catch(()=>{f.submit()})}))}</script><script>{const b=document.getElementById('ckb');let c=null;try{c=localStorage.getItem('cls-consent')}catch(e){}

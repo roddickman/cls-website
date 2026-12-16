@@ -39,19 +39,20 @@ TOWN_LINKS = "We're a family-run locksmith with over 35 years' experience, cover
 SERVICES = [
     ("door-lock-replacement", "Door Lock Replacement", "New locks to improve security, upgrade old hardware or restore peace of mind after lost or stolen keys.", "front-door-lock-repair.jpg", "A high-security cylinder lock on a black front door"),
     ("safe-installations", "Safe Installation", "Safes fitted properly, so your valuables stay protected and easy for you to reach.", "safe-installation.jpg", "A black Yale keypad safe fitted in a cabinet"),
-    ("lost-keys", "Lost or Stolen Keys", "Fast lock changes, rekeying and replacement keys so old keys no longer work.", "keys.jpg", "A bunch of house keys on a table"),
-    ("digital-door-locks", "Digital Door Locks", "Keypad, smart and keyless locks for homes, offices and rentals.", "yale-smart-lock.jpg", "An electronic smart lock on a grey door frame"),
-    ("locked-out", "Lockouts", "Fast, non-destructive entry when you're locked out of your home or business.", "lockouts.jpg", "Keys hanging from the lock of a front door"),
-    ("garage-door-lock-repair", "Garage Door Lock Repair", "Repairs for jammed, seized or broken garage door locks and handles.", "garage-door-lock-repair.jpg", "A brick garage with an up-and-over door"),
-    ("broken-key-extraction", "Broken Key Extraction", "Snapped or stuck keys removed safely, without damaging your lock.", "key-extraction.jpg", "A key in a euro cylinder lock"),
     ("upvc-lock-repair", "uPVC Lock Repair", "Repairs for uPVC doors that won't lock, are jammed, or have loose handles.", "upvc-door-locks.webp", "A white uPVC door handle and euro cylinder lock"),
+    ("burglary-repairs", "Burglary Repairs", "Locks and locking mechanisms repaired or replaced after a break-in or attempted break-in.", "burglary-pry-damage.jpg", "A uPVC door and frame damaged by a burglar prying it open"),
+    ("digital-door-locks", "Digital Door Locks", "Keypad, smart and keyless locks for homes, offices and rentals.", "yale-smart-lock.jpg", "An electronic smart lock on a grey door frame"),
+    ("locked-out", "Lockouts", "Fast, non-destructive entry when you're locked out of your home or business.", "lockout-yale.jpg", "A brass Yale night latch on a dark green front door"),
+    ("garage-door-lock-repair", "Garage Door Lock Repair", "Repairs for jammed, seized or broken garage door locks and handles.", "garage-t-handle.jpg", "A garage door T-handle lock with keys in it"),
+    ("broken-key-extraction", "Broken Key Extraction", "Snapped or stuck keys removed safely, without damaging your lock.", "key-extraction.jpg", "A key in a euro cylinder lock"),
+    ("lost-keys", "Lost or Stolen Keys", "Fast lock changes, rekeying and replacement keys so old keys no longer work.", "keys.jpg", "A bunch of house keys on a table"),
     ("key-safe-installation", "Key Safes", "Key safes supplied and fitted for carers, guests and trusted visitors.", "key-safe.jpg", "A wall-mounted key safe"),
     ("safe-opening", "Safe Opening", "Safes opened after lost keys, forgotten codes or faulty locks, with minimal damage.", "safe-opening.jpg", "A black keypad safe with its door open"),
     ("master-keyed-systems", "Master Keyed Systems", "One key for the doors you need, with clear access levels for everyone else.", "master-keys.jpg", "A pile of cut keys"),
 ]
 SVC = {s[0]: s for s in SERVICES}
 
-FOOTER_SERVICES = ["locked-out", "safe-installations", "upvc-lock-repair", "garage-door-lock-repair"]
+FOOTER_SERVICES = ["locked-out", "burglary-repairs", "safe-installations", "upvc-lock-repair", "garage-door-lock-repair"]
 
 TOWNS_ALL = ["Swindon", "Highworth", "Cirencester", "Burford", "Lechlade", "Witney", "Chippenham",
              "Faringdon", "Fairford", "Carterton", "Royal Wootton Bassett"]
@@ -62,9 +63,9 @@ TOWN_PAGES = {"Swindon": "swindon-locksmith", "Cirencester": "cirencester-locksm
 # blocks: ("h2", text) ("p", text) ("list", [(title, desc)]) ("bullets", [text]) ("steps", [text]) ("cta", text)
 SERVICE_PAGES = {
 "locked-out": dict(
-    title="Locked Out of Your Property?", sub="Locked out of your home, business or garage? We get you back in fast across Cirencester, Swindon, Witney and the Cotswolds, using non-destructive entry wherever possible. Emergency callouts are typically with you in 30 to 60 minutes, with no call-out charge.",
+    title="Locked Out of Your Property?", sub="Locked out of your home, business or garage? We get you back in fast across Cirencester, Swindon, Witney and the Cotswolds, using non-destructive entry wherever possible. We get to you as quickly as we can, with no call-out charge.",
     meta="Locked out? Fast, non-destructive emergency locksmith help for homes, businesses and garages across the Cotswolds. No call-out charge. Call 07403 390493.",
-    img="lockouts.jpg", alt="Keys hanging from the lock of a front door", mid="Locked out? We can help.", end="Need help getting back inside?",
+    img="lockout-yale.jpg", alt="A brass Yale night latch on a dark green front door", mid="Locked out? We can help.", end="Need help getting back inside?",
     blocks=[
         ("h2", "Fast, reliable help for home, business and garage lockouts"),
         ("p", "We help people get back into homes, offices, garages and other properties quickly and safely, with as little disruption as possible. Lost keys, keys left inside, snapped keys and failed locks are all everyday jobs for us."),
@@ -113,7 +114,7 @@ SERVICE_PAGES = {
 "key-safe-installation": dict(
     title="Key Safe Installation", sub="Police-preferred and insurance-approved key safes supplied and fitted for homeowners, carers, holiday lets and businesses across the Cotswolds. We fit them securely and help you choose a safe, discreet position.",
     meta="Police-preferred key safes supplied and fitted for homeowners, carers, holiday lets, landlords and businesses across the Cotswolds. Call 07403 390493.",
-    img="key-safe.jpg", alt="A wall-mounted key safe", mid="Need a key safe installed?", end="Need a key safe installed?",
+    img="key-safe-masterlock.jpg", alt="A Master Lock combination key safe fitted to a brick wall", mid="Need a key safe installed?", end="Need a key safe installed?",
     blocks=[
         ("h2", "Secure and convenient key access, installed properly"),
         ("p", "A key safe is a secure, practical way to store a spare key while letting the right people get in when they need to. We install key safes across the Cotswolds for homeowners, landlords, holiday let owners, carers and businesses."),
@@ -133,6 +134,34 @@ SERVICE_PAGES = {
             ("Advice on secure positioning", "Finding a safer, more discreet location for your key safe."),
         ]),
         ("p", "Where a key safe goes matters as much as which one you choose. Before fitting, we look at the layout of the property, the wall type, accessibility and security."),
+        ("p", TOWN_LINKS),
+    ]),
+"burglary-repairs": dict(
+    title="Burglary Repairs", sub="Had a break-in or an attempted break-in? We repair or replace damaged locks and locking mechanisms, change locks when keys have been taken, and get your doors and windows locking securely again across Cirencester, Swindon, Witney and the Cotswolds.",
+    meta="Burglary repairs after a break-in or attempted break-in. Damaged locks repaired or replaced and locks changed across the Cotswolds. Call 07403 390493.",
+    img="burglary-pry-damage.jpg", alt="A uPVC door and frame damaged by a burglar prying it open", mid="Had a break-in? Call us.", end="Need your property made secure after a break-in?",
+    blocks=[
+        ("h2", "Making your property secure again after a break-in"),
+        ("p", "A break-in is upsetting, and the last thing you want is a door that won't lock properly afterwards. We help homeowners, landlords and businesses across the Cotswolds get their property secure again as quickly as possible."),
+        ("p", "If you've had a break-in, contact the police first and get a crime reference number, as your insurer will usually ask for it. Then give us a call. We'll come out, check every door and window lock, and repair or replace whatever has been damaged."),
+        ("mid", ""),
+        ("h2", "What we do after a burglary or attempted break-in"),
+        ("p", "Burglars often force a door by snapping the euro cylinder, levering the door or attacking the handle. Even an attempt that failed can leave the cylinder, gearbox or multipoint mechanism damaged, so the door no longer locks properly."),
+        ("p", "We repair and replace locks and locking mechanisms: cylinders, gearboxes, multipoint mechanisms, handles, deadlocks and window locks."),
+        ("list", [
+            ("Damaged lock repairs", "Forced, snapped or broken locks repaired or replaced on front, back and side doors."),
+            ("Lock changes when keys are taken", "If keys were stolen, we change the locks so they no longer work."),
+            ("Anti-snap cylinder upgrades", "Snapped euro cylinders replaced with anti-snap, high-security cylinders."),
+            ("uPVC and composite door locks", "Multipoint mechanisms, gearboxes and handles repaired or replaced after a forced entry."),
+            ("Wooden door locks", "Mortice deadlocks and nightlatches repaired or replaced, including British Standard (BS 3621) locks."),
+            ("Window locks", "Damaged or missing window locks and handles replaced."),
+            ("Garage and outbuilding locks", "Locks on garage doors, sheds and side gates repaired or replaced."),
+            ("Business premises", "Locks at shops, offices and workshops repaired or replaced so you can lock up again."),
+            ("Security advice", "Honest advice on where your property is weakest and what is worth upgrading."),
+        ]),
+        ("h2", "Help with your insurance claim"),
+        ("p", "Many home insurance policies require locks that meet a certain standard. After the work is done, we can give you a written invoice listing the damage we found and the locks we fitted, which you can send to your insurer with your claim."),
+        ("p", "If your old locks didn't meet your policy's requirements, we'll tell you and fit ones that do. Read our [guide to BS 3621 locks](tips-and-advice/are-your-locks-insurance-compliant-the-homeowners-guide-to-bs-3621) to find out more."),
         ("p", TOWN_LINKS),
     ]),
 "broken-key-extraction": dict(
@@ -169,7 +198,7 @@ SERVICE_PAGES = {
     blocks=[
         ("h2", "Your trusted experts for secure safe installations throughout the Cotswolds"),
         ("p", "We install safes for homeowners, businesses, landlords and commercial properties across the Cotswolds and the surrounding counties of Gloucestershire, Wiltshire and Oxfordshire. Whether it's cash, jewellery, documents, firearms or business records, we'll help you keep it secure."),
-        ("p", "We cover around 30 miles from Swindon, fitting safes in homes and businesses across [Swindon](safe-installations-swindon) and Wiltshire, and the [Cirencester](safe-installations-cirencester) and Gloucestershire area. See the [areas we cover](locations)."),
+        ("p", "We fit safes in homes and businesses right across the Cotswolds, from [Cirencester](safe-installations-cirencester) and Tetbury to Burford and Witney, as well as in [Swindon](safe-installations-swindon) and the surrounding Wiltshire towns. See the [areas we cover](locations)."),
         ("mid", ""),
         ("h2", "Professional safe installations tailored to your property"),
         ("p", "Choosing a safe is about more than size or model. Your property, your insurance requirements and your security concerns all affect the right type of safe, how it's fitted and where it goes."),
@@ -227,7 +256,7 @@ SERVICE_PAGES = {
 "upvc-lock-repair": dict(
     title="uPVC Lock Repairs", sub="uPVC or composite door won't lock, is jammed, or has a floppy handle? We repair multipoint locks, gearboxes, handles and cylinders across Cirencester, Swindon, Witney and the Cotswolds. Wherever possible we repair your existing mechanism instead of replacing it.",
     meta="uPVC and composite door won't lock, is jammed or has a floppy handle? Multipoint lock, gearbox and cylinder repairs across the Cotswolds. Call 07403 390493.",
-    img="upvc-door-locks.webp", alt="A white uPVC door handle and euro cylinder lock", mid="Need a uPVC specialist?", end="Need your uPVC door lock repaired?",
+    img="upvc-multipoint-lock.jpg", alt="A uPVC door multipoint lock with a hook bolt, beside a white handle", mid="Need a uPVC specialist?", end="Need your uPVC door lock repaired?",
     blocks=[
         ("h2", "Professional uPVC lock repair and replacement"),
         ("p", "A faulty uPVC door lock is frustrating and can leave your property hard to secure. We repair uPVC door locks across the Cotswolds for homeowners, landlords and businesses."),
@@ -254,7 +283,7 @@ SERVICE_PAGES = {
 "garage-door-lock-repair": dict(
     title="Garage Door Lock Repair", sub="Garage door lock stuck, seized or broken? We repair up-and-over garage locks, side doors, handles and cylinders across the Cotswolds. We always repair first and only replace when it's safer or better value.",
     meta="Garage door lock stuck, seized or broken? Repairs and replacements for up-and-over garage locks, side doors and handles across the Cotswolds.",
-    img="garage-door-lock-repair.jpg", alt="A brick garage with an up-and-over door", mid="Need a garage door opened?", end="Need your garage door lock fixed fast?",
+    img="garage-door-green.jpg", alt="A green up-and-over garage door in a brick garage", mid="Need a garage door opened?", end="Need your garage door lock fixed fast?",
     blocks=[
         ("h2", "Reliable garage door lock repairs and replacements"),
         ("p", "We repair garage door locks for homeowners, landlords, workshops and commercial properties across the Cotswolds, including up-and-over garage locks, side door locks, handle mechanisms, lock barrels and faulty cylinders."),
@@ -304,7 +333,7 @@ SERVICE_PAGES = {
 "door-lock-replacement": dict(
     title="Door Lock Replacement", sub="New and upgraded door locks fitted for homes and businesses across the Cotswolds: euro cylinders, mortice locks, night latches, multipoint and anti-snap locks. These are ideal after moving house, losing keys or a break-in.",
     meta="Door lock replacement and high-security upgrades: euro cylinders, mortice locks, night latches, multipoint and anti-snap locks across the Cotswolds.",
-    img="hero.jpg", alt="A locksmith fitting a new lock to a front door", mid="Need a lock replaced?", end="Need a door lock replaced?",
+    img="door-lock-multipoint-white.jpg", alt="A new white door handle and multipoint lock fitted to a door", mid="Need a lock replaced?", end="Need a door lock replaced?",
     blocks=[
         ("h2", "Secure door locks installed and upgraded across the Cotswolds"),
         ("p", "We replace locks that are damaged, worn, unreliable or no longer right for your property's security, for homes and businesses throughout the Cotswolds."),
@@ -427,7 +456,7 @@ TOWN = {
 
 WHY = [
     ("Local and dependable", "Family-run and locally based. You speak to us directly, never a call centre."),
-    ("Fast emergency response", "We typically arrive within 30 to 60 minutes, in fully equipped vans that fix most problems on the spot."),
+    ("Emergency callouts", "We get to you as quickly as we can, in fully equipped vans that fix most problems on the spot."),
     ("Transparent pricing", "Clear, upfront quotes with no hidden fees and no unnecessary upsells."),
     ("Fully qualified and DBS checked", "Trained, insured and DBS-checked locksmiths you can trust in your home."),
     ("Wide coverage across the Cotswolds", "Swindon, Cirencester, Fairford, Witney and the towns and villages around them."),
@@ -462,7 +491,7 @@ POSTS = [
             ("p", "A door that doesn't lock properly is a real security risk, and ignoring the warning signs can lead to a bigger failure. Get in touch for a clear assessment and an honest quote, or if it's urgent, see our [emergency lockout service](locked-out)."),
          ]),
     dict(slug="are-your-locks-insurance-compliant-the-homeowners-guide-to-bs-3621",
-         title="Are Your Locks Insurance-Compliant? The Homeowner's Guide to BS 3621",
+         title="Are Your Locks Insurance-Compliant? A Guide to BS 3621",
          date="2019-05-28", date_h="28 May 2019", author="Josh Roddick", img="bs3621-stamp.jpg",
          meta="What BS 3621 means, how to spot a British Standard lock, the difference between BS 3621, BS 8621 and BS 10621, and why it matters for your home insurance.",
          blocks=[
@@ -583,7 +612,7 @@ TOWN.update({
           ("Mortice lock repairs", "Repairs and insurance upgrades for older timber doors in the town centre and villages."),
           ("Garage and outbuilding locks", "Repairs for garage doors, sheds and outbuildings on village properties.")],
     faq=[("Do you cover Shrivenham and Watchfield?", "Yes. We cover Shrivenham, Watchfield, Uffington, Stanford in the Vale and the other villages around Faringdon."),
-         ("Is Faringdon within your coverage area?", "Yes. Faringdon sits well within the roughly 30-mile radius we cover around Swindon, just along the A420.")],
+         ("Is Faringdon within your coverage area?", "Yes. Faringdon sits well within the 30+ mile radius we cover around Swindon, just along the A420.")],
     near=["highworth-locksmith", "lechlade-locksmith", "wantage-locksmith", "witney-locksmith"]),
 
 "fairford-locksmith": _t(town="Fairford", title="Fairford Locksmith",
@@ -741,7 +770,7 @@ ADS_ID = ""     # Google Ads tag ID, e.g. "AW-XXXXXXXXX"
 POSTS.insert(0, dict(slug="rogue-locksmiths-and-the-49er-scam-how-to-avoid-them",
     title="Rogue Locksmiths and the “49er” Scam: How to Avoid Them",
     date="2026-12-02", date_h="2 December 2026", author="", img="rogue-locksmith-49er.jpg",
-    meta="How the “49er” locksmith scam works, the warning signs of a rogue locksmith, and what to do if you've been overcharged. Advice from a local MLA locksmith.",
+    meta="How the “49er” locksmith scam works, the warning signs of a rogue locksmith, and what to do if you've been overcharged by one.",
     blocks=[
         ("p", "Being locked out is stressful, and that's exactly when rogue locksmiths strike. You search on your phone, ring the first number you see and agree to a price that sounds reasonable. An hour later you're faced with a drilled lock and a bill for hundreds of pounds. This guide explains how the most common locksmith scam works, how to spot a rogue trader, and what to do if it happens to you."),
         ("h2", "What is the “49er” scam?"),
@@ -749,7 +778,7 @@ POSTS.insert(0, dict(slug="rogue-locksmiths-and-the-49er-scam-how-to-avoid-them"
         ("steps", [
             "**The bait.** A paid advert at the top of Google promises an emergency locksmith from £49, sometimes £39 or £59.",
             "**The hook.** When you ring, you reach a call centre, not a locksmith. They confirm the low price but won't give you a total, because “it depends on the lock”.",
-            "**The damage.** Whoever turns up, often in an unmarked van, drills or snaps your lock straight away and tells you it was “too high security” to open any other way.",
+            "**The damage.** Whoever turns up, often in an unmarked vehicle, drills or snaps your lock straight away and tells you it was “too high security” to open any other way.",
             "**The switch.** Now the lock has to be replaced, and the bill climbs to hundreds of pounds or more. Which? has reported people being charged anything from £500 to over £3,000.",
         ]),
         ("p", "In the UK, locksmiths aren't licensed or regulated, so anyone can call themselves one. That's why it pays to know the warning signs before you need help."),
@@ -780,7 +809,7 @@ POSTS.insert(0, dict(slug="rogue-locksmiths-and-the-49er-scam-how-to-avoid-them"
             "**Report misleading adverts** to the Advertising Standards Authority, and report the trader to the MLA, which tracks rogue locksmith activity.",
         ]),
         ("h2", "How we work"),
-        ("p", "We're a family-run, local locksmith, and all of our locksmiths are MLA members, DBS checked and fully insured. When you call, you speak to us, not a call centre. We charge no call-out fee, we give you a clear price before any work starts, and we use non-destructive entry wherever possible so your lock isn't damaged."),
+        ("p", "We're a family-run, local locksmith, and all of our locksmiths are DBS checked and fully insured. When you call, you speak to us, not a call centre. We charge no call-out fee, we give you a clear price before any work starts, and we use non-destructive entry wherever possible so your lock isn't damaged."),
         ("p", "If you're locked out, see our [emergency lockout service](locked-out), or [contact us](contact) to save our number for a time you need it. Find out more in the MLA's own guide to [the 49er scam](https://www.locksmiths.co.uk/faq/the-locksmith-49er-scam/)."),
     ]))
 
