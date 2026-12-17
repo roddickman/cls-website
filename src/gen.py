@@ -4,6 +4,13 @@ from content import *
 
 OUT = sys.argv[1]
 PREVIEW = len(sys.argv) > 2 and sys.argv[2] == "preview"
+# Draft articles: shown in the preview only. The live build leaves them out, along with any block that links to them.
+DRAFTS = {"anti-snap-euro-cylinders-explained"}
+if not PREVIEW and DRAFTS:
+    POSTS[:] = [p_ for p_ in POSTS if p_["slug"] not in DRAFTS]
+    def _nodraft(v): return not any(f"tips-and-advice/{x})" in str(v) for x in DRAFTS)
+    for p_ in POSTS: p_["blocks"] = [b for b in p_["blocks"] if _nodraft(b)]
+    for p_ in SERVICE_PAGES.values(): p_["blocks"] = [b for b in p_["blocks"] if _nodraft(b)]
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")).read()
 
 def href(slug, depth):
@@ -131,7 +138,7 @@ def photo_field(fid):
 def quote_form(d, card=True, sfx=""):
     return f'''<form class="quote{" qcard" if card else ""}" name="quote" method="POST" data-netlify="true" netlify-honeypot="company" action="/contact/thanks/">
 {"<p class=qh>Get a free quote</p><p class=qsub>Fill in the form and we&#x27;ll get back to you. In a hurry? Call " + PHONE + ".</p>" if card else ""}
-<input type="hidden" name="form-name" value="quote"><p class="hp"><label>Leave blank <input name="company"></label></p>
+<input type="hidden" name="form-name" value="quote"><p class="hp" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off" aria-label="Company"></p>
 <div class="qrow2"><div><label for="f-name{d}{sfx}">Name</label><input id="f-name{d}{sfx}" name="name" required autocomplete="name"></div>
 <div><label for="f-pc{d}{sfx}">Postcode</label><input id="f-pc{d}{sfx}" name="postcode" required autocomplete="postal-code" autocapitalize="characters" maxlength="10"></div></div>
 <label for="f-email{d}{sfx}">Email</label><input id="f-email{d}{sfx}" name="email" type="email" required autocomplete="email">
@@ -145,7 +152,7 @@ CHECKS = ["No call-out charge", "DBS checked and fully insured", "Honest, upfron
 def band_form(d):
     return f'''<div class="fband hq" id="quote"><p>Get in touch with Cotswolds Lock &amp; Safe today. Send us an enquiry using the form below and we'll get back to you as soon as possible.</p>
 <form class="iform" name="quote" method="POST" data-netlify="true" netlify-honeypot="company" action="/contact/thanks/">
-<input type="hidden" name="form-name" value="quote"><p class="hp"><label>Leave blank <input name="company"></label></p>
+<input type="hidden" name="form-name" value="quote"><p class="hp" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off" aria-label="Company"></p>
 <label class="sr" for="b-name{d}">Name</label><input id="b-name{d}" name="name" placeholder="Name" required autocomplete="name">
 <label class="sr" for="b-email{d}">Email</label><input id="b-email{d}" name="email" type="email" placeholder="Email" required autocomplete="email">
 <label class="sr" for="b-pc{d}">Postcode</label><input id="b-pc{d}" name="postcode" placeholder="Postcode" required autocomplete="postal-code" maxlength="10">
@@ -205,7 +212,7 @@ def wide_hero(d, title="Trusted, local locksmiths across the Cotswolds", sub="Em
     formhtml = f'''{"" if inhero else '<div class="wrap">'}<div class="whform hq qx{" hf" if inhero else ""}" id="quote">
 <div class="qxmain"><h2>Get a free quote</h2><p class="qxsub">Tell us what&#x27;s happened and we&#x27;ll get back to you with advice or a price.</p>
 <form class="qform" name="quote" method="POST" data-netlify="true" netlify-honeypot="company" action="/contact/thanks/">
-<input type="hidden" name="form-name" value="quote"><p class="hp"><label>Leave blank <input name="company"></label></p>
+<input type="hidden" name="form-name" value="quote"><p class="hp" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off" aria-label="Company"></p>
 <div class="qrow2"><div class="qf"><label class="sr" for="w-name">Name</label><input id="w-name" name="name" required autocomplete="name" placeholder="Name*"></div><div class="qf"><label class="sr" for="w-pc">Postcode</label><input id="w-pc" name="postcode" required autocomplete="postal-code" maxlength="10" placeholder="Postcode*"></div></div>
 <div class="qf"><label class="sr" for="w-email">Email</label><input id="w-email" name="email" type="email" required autocomplete="email" placeholder="Email*"></div>
 <div class="qf"><label class="sr" for="w-msg">How can we help?</label><textarea id="w-msg" name="message" rows="4" required placeholder="How can we help?*"></textarea></div>
@@ -244,6 +251,8 @@ LD = {"@type": "Locksmith", "@id": SITE + "/#business", "name": "Cotswolds Lock 
       "url": SITE + "/", "telephone": "+44" + TEL[1:], "email": EMAIL,
       "logo": SITE + "/assets/logo.png", "image": SITE + "/assets/og-image.png",
       "areaServed": ["Cotswolds", "Gloucestershire", "Wiltshire", "Oxfordshire"] + TOWNS_ALL,
+      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "18:00"}],
+      "sameAs": ["https://www.facebook.com/people/Cotswolds-Lock-and-Safe/61577053276454/", "https://maps.app.goo.gl/Dppgz4n192chSMFFA"],
       "description": "Family-run locksmith serving the Cotswolds for over 35 years."}
 
 SCRIPT = '''<script>{const b=document.querySelector('.menu'),n=document.getElementById('nav');
@@ -385,9 +394,11 @@ DOOR = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "door.svg")
 SVC_POSTS = {"locked-out": ("rogue-locksmiths-and-the-49er-scam-how-to-avoid-them", "How to spot a rogue locksmith and avoid the \u201c49er\u201d scam"),
              "upvc-lock-repair": ("upvc-door-problems-why-it-wont-lock-and-what-to-do", "Why your uPVC door won\u2019t lock, and what to do"),
              "door-lock-replacement": ("are-your-locks-insurance-compliant-the-homeowners-guide-to-bs-3621", "Are your locks insurance-compliant? Our guide to BS 3621"),
+             **({} if (not PREVIEW and "anti-snap-euro-cylinders-explained" in DRAFTS) else {"burglary-repairs": ("anti-snap-euro-cylinders-explained", "Anti-snap euro cylinders explained")}),
              "lost-keys": ("are-your-locks-insurance-compliant-the-homeowners-guide-to-bs-3621", "Choosing insurance-approved locks: our guide to BS 3621")}
 TOWN_PAGES_ALL = {t["town"]: k for k, t in TOWN.items()}
 POST_SVC = {"rogue-locksmiths-and-the-49er-scam-how-to-avoid-them": ["locked-out", "lost-keys", "door-lock-replacement"],
+            "anti-snap-euro-cylinders-explained": ["door-lock-replacement", "upvc-lock-repair", "burglary-repairs"],
             "upvc-door-problems-why-it-wont-lock-and-what-to-do": ["upvc-lock-repair", "door-lock-replacement", "locked-out"],
             "are-your-locks-insurance-compliant-the-homeowners-guide-to-bs-3621": ["door-lock-replacement", "burglary-repairs", "lost-keys"]}
 
@@ -869,7 +880,7 @@ for p in POSTS:
     body = f'''<article><section class="phead"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="{href("", d)}">Home</a> / <a href="{href("tips-and-advice", d)}">Tips &amp; advice</a></nav>
 <h1>{html.escape(p["title"])}</h1><p class="pmeta"><time datetime="{p["date"]}">{p["date_h"]}</time> &middot; {read_mins(p)} min read</p></div></section>
 <section class="band"><div class="wrap"><div class="bx sbody"><div class="prose">{img(p["img"], p["title"], d, "ph wide", eager=True)}{blocks_html(p["blocks"], d, "")}</div>{side}</div></div></section></article>{cta_band("Need a hand with your locks?", d)}{more_posts(p, d)}'''
-    page(f'tips-and-advice/{p["slug"]}/index.html', p["title"], p["meta"], body, "tips-and-advice", ld,
+    page(f'tips-and-advice/{p["slug"]}/index.html', p.get("seo", p["title"]) + " | Cotswolds Lock & Safe", p["meta"], body, "tips-and-advice", ld,
          [("Home", ""), ("Tips & Advice", "tips-and-advice"), (p["title"], "tips-and-advice/" + p["slug"])])
 
 for slug, p in SERVICE_PAGES.items():
@@ -1014,7 +1025,10 @@ for slug in TOWN:
     safe = f"/safe-installations-{town}/" if os.path.exists(os.path.join(OUT, f"safe-installations-{town}", "index.html")) else "/safe-installations/"
     names = {town, town.title(), town.replace("-", "")}
     for n in sorted(names):
-        rd += [f"/{n}  {tp}  301", f"/{n}/  {tp}  301", f"/locksmith-{n}  {tp}  301", f"/locksmith-{n}/  {tp}  301", f"/{n}-locksmiths  {tp}  301", f"/{n}-locksmiths/  {tp}  301"]
+        rd += [f"/{n}  {tp}  301", f"/{n}/  {tp}  301"]
+        for pat in ("locksmith-{}", "locksmiths-{}", "locksmith-in-{}", "locksmiths-in-{}", "{}-locksmiths", "{}-locksmith", "emergency-locksmith-{}", "{}-locksmith-services"):
+            u = "/" + pat.format(n)
+            if u.lower() != tp.rstrip("/"): rd += [f"{u}  {tp}  301", f"{u}/  {tp}  301"]
     for a, t in SVC_ALIAS.items():
         dest = safe if t is None and a.startswith("safe") else (f"/{t}/" if t else tp)
         rd += [f"/{town}/{a}  {dest}  301", f"/{town}/{a}/  {dest}  301"]
