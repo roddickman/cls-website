@@ -67,9 +67,9 @@ def header(d, active):
 <a href="mailto:{EMAIL}">{sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>')}<span>{EMAIL}</span></a>
 </div></div>
 <div class="tb2"><div class="wrap">
-<a class="brand" href="{href("", d)}" aria-label="Cotswolds Lock and Safe home"><img class="tblogo" src="{asset("logo.png", d)}" alt="Cotswolds Lock &amp; Safe" width="278" height="40"></a>
+<a class="brand" href="{href("", d)}" aria-label="Cotswolds Lock and Safe home"><img class="tblogo" src="{asset("logo-556.webp", d)}" srcset="{asset("logo-278.webp", d)} 1x, {asset("logo-556.webp", d)} 2x" alt="Cotswolds Lock &amp; Safe" width="278" height="40"></a>
 <nav id="nav" aria-label="Main"><a class="hm" href="{href("", d)}"{cur("")}>Home</a>{mega}{rest}</nav>
-<a class="tcall" href="tel:{TEL}" aria-label="Call {PHONE}"><span class="tcn"><span class="tci">{KEY}</span><span class="tcx"><small>Call us today</small><b>{PHONE}</b></span></span></a>
+<a class="tcall" href="tel:{TEL}" aria-label="Call us today {PHONE}"><span class="tcn"><span class="tci">{KEY}</span><span class="tcx"><small>Call us today</small> <b>{PHONE}</b></span></span></a>
 <button class="menu" aria-expanded="false" aria-controls="nav"><span></span>Menu</button>
 </div></div>
 </header>'''
@@ -99,7 +99,7 @@ REVIEW_EXCERPTS = {
 }
 
 def reviews(d):
-    stars = '<span class="rstars" aria-label="5 out of 5 stars">' + STAR * 5 + "</span>"
+    stars = '<span class="rstars" role="img" aria-label="5 out of 5 stars">' + STAR * 5 + "</span>"
     gmark = '<svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>'
     cards = ""
     chev = lambda d_: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d_}"/></svg>'
@@ -233,7 +233,7 @@ def footer(d):
     svc = "".join(f'<li><a href="{href(s, d)}">{SVC[s][1]}</a></li>' for s in FOOTER_SERVICES)
     areas = "".join(f'<li><a href="{href(TOWN_PAGES[k], d)}">{k} locksmith</a></li>' for k in FOOTER_TOWNS)
     return f'''<footer class="foot"><div class="wrap fgrid">
-<div><a class="brand" href="{href("", d)}"><img src="{asset("logo-white.png", d)}" alt="Cotswolds Lock &amp; Safe" width="306" height="44" loading="lazy"></a>
+<div><a class="brand" href="{href("", d)}"><img src="{asset("logo-white-612.webp", d)}" srcset="{asset("logo-white-306.webp", d)} 1x, {asset("logo-white-612.webp", d)} 2x" alt="Cotswolds Lock &amp; Safe" width="306" height="44" loading="lazy" decoding="async"></a>
 <p>Family-run locksmiths serving the Cotswolds, Gloucestershire, Wiltshire and Oxfordshire for over 35 years.</p></div>
 <div><h3>Contact us</h3><ul><li>Call: <a href="tel:{TEL}">{PHONE}</a></li><li>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{reviews_link("frev")}</li></ul></div>
 <div><h3>Our services</h3><ul>{svc}<li><a href="{href("services", d)}">View all services</a></li></ul></div>
@@ -248,7 +248,7 @@ LD = {"@type": "Locksmith", "@id": SITE + "/#business", "name": "Cotswolds Lock 
 
 SCRIPT = '''<script>{const b=document.querySelector('.menu'),n=document.getElementById('nav');
 b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));n.classList.toggle('open',!o)});document.querySelectorAll('.ddt').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();const dd=t.closest('.dd'),o=dd.classList.toggle('open');t.setAttribute('aria-expanded',String(o))}));document.addEventListener('click',e=>{document.querySelectorAll('.dd.open').forEach(dd=>{if(!dd.contains(e.target)){dd.classList.remove('open');dd.querySelector('.ddt').setAttribute('aria-expanded','false')}})});
-document.querySelectorAll('.rcar').forEach(c=>{const t=c.querySelector('.rtrack'),p=c.querySelector('.prev'),n=c.querySelector('.next');if(!p||!n)return;const st=()=>{p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4};const go=d=>t.scrollBy({left:d*(t.firstElementChild.offsetWidth+18),behavior:'smooth'});p.onclick=()=>go(-1);n.onclick=()=>go(1);t.addEventListener('scroll',st,{passive:true});st()});const rfit=()=>document.querySelectorAll('.rmore').forEach(m=>{const q=m.previousElementSibling;if(q.classList.contains('clamp'))m.hidden=q.scrollHeight<=q.clientHeight+2});rfit();addEventListener('load',rfit);addEventListener('resize',rfit);document.querySelectorAll('.rmore').forEach(m=>m.addEventListener('click',()=>{const c=m.closest('.rcard'),g=document.querySelector('.rdlg');if(!g)return;const b=g.querySelector('.rdb');b.innerHTML='';const x=c.cloneNode(true);x.querySelector('.rmore').remove();x.querySelector('blockquote').classList.remove('clamp');b.append(x);g.showModal()}));document.querySelectorAll('.rdlg').forEach(g=>{g.querySelector('.rdx').onclick=()=>g.close();g.addEventListener('click',e=>{if(e.target===g)g.close()})});document.querySelectorAll('form[data-netlify]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const b=f.querySelector('button[type=submit]');if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Sending...'}
+document.querySelectorAll('.rcar').forEach(c=>{const t=c.querySelector('.rtrack'),p=c.querySelector('.prev'),n=c.querySelector('.next');if(!p||!n)return;const st=()=>{p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4};const go=d=>t.scrollBy({left:d*(t.firstElementChild.offsetWidth+18),behavior:'smooth'});p.onclick=()=>go(-1);n.onclick=()=>go(1);t.addEventListener('scroll',st,{passive:true});requestAnimationFrame(st)});const rfit=()=>document.querySelectorAll('.rmore').forEach(m=>{const q=m.previousElementSibling;if(q.classList.contains('clamp'))m.hidden=q.scrollHeight<=q.clientHeight+2});requestAnimationFrame(rfit);addEventListener('load',rfit);addEventListener('resize',rfit);document.querySelectorAll('.rmore').forEach(m=>m.addEventListener('click',()=>{const c=m.closest('.rcard'),g=document.querySelector('.rdlg');if(!g)return;const b=g.querySelector('.rdb');b.innerHTML='';const x=c.cloneNode(true);x.querySelector('.rmore').remove();x.querySelector('blockquote').classList.remove('clamp');b.append(x);g.showModal()}));document.querySelectorAll('.rdlg').forEach(g=>{g.querySelector('.rdx').onclick=()=>g.close();g.addEventListener('click',e=>{if(e.target===g)g.close()})});document.querySelectorAll('form[data-netlify]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const b=f.querySelector('button[type=submit]');if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Sending...'}
 const done=()=>{const m=document.createElement('div');m.className='fdone';m.setAttribute('role','status');m.tabIndex=-1;m.innerHTML=DONE;f.parentNode.querySelectorAll(':scope>h2,:scope>p:not(.formnote)').forEach(e=>e.remove());f.replaceWith(m);const n=m.parentNode.querySelector('.formnote');if(n)n.remove();m.focus()};
 if(PREVIEW){done();return}
 fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(!r.ok)throw 0;done()}).catch(()=>{f.submit()})}))}</script>'''
@@ -283,6 +283,32 @@ gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analyt
 document.querySelectorAll('.cksettings').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show();b.querySelector('button').focus()}))}</script>"""
 
 
+FONTCSS = "@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(FONTDIR/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Montserrat';font-style:normal;font-weight:700 800;font-display:swap;src:url(FONTDIR/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}"
+
+VDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images", "v")
+VARS = {}
+for _f in (os.listdir(VDIR) if os.path.isdir(VDIR) else []):
+    _m = re.match(r"(.+)-(\d+)\.webp$", _f)
+    if _m: VARS.setdefault(_m.group(1), []).append(int(_m.group(2)))
+from PIL import Image as _Im
+_ID = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images")
+ORIGW = {f: _Im.open(os.path.join(_ID, f)).width for f in os.listdir(_ID) if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))}
+def add_srcset(doc):
+    def fix(m):
+        tag = m.group(0)
+        if "srcset=" in tag: return tag
+        pre, stem = m.group(1), m.group(3)
+        ws = sorted(VARS.get(stem, []))
+        if not ws: return tag
+        ss = ", ".join(f"{pre}images/v/{stem}-{w}.webp {w}w" for w in ws)
+        ow = ORIGW.get(m.group(2))
+        if ow and ow > ws[-1]: ss += f", {pre}images/{m.group(2)} {ow}w"
+        if 'fetchpriority="high"' in tag: sz = "100vw"
+        elif 'loading="lazy"' in tag: sz = "auto, (max-width:760px) 92vw, 560px"
+        else: sz = "(max-width:760px) 92vw, 560px"
+        return tag.replace("<img ", f'<img srcset="{ss}" sizes="{sz}" ', 1)
+    return re.sub(r'<img [^>]*?src="((?:\.\./)*)images/(([^"/]+)\.(?:jpe?g|png|webp))"[^>]*>', fix, doc)
+
 def page(path, title, meta, body, active="", ld=None, crumbs=None, noindex=False):
     d = path.count("/")
     canon = SITE + "/" + (path.rsplit("index.html", 1)[0])
@@ -300,16 +326,15 @@ def page(path, title, meta, body, active="", ld=None, crumbs=None, noindex=False
 <meta property="og:image" content="{SITE}/assets/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="{asset("favicon-32.png", d)}"><link rel="apple-touch-icon" href="{asset("apple-touch-icon.png", d)}">
 <meta name="theme-color" content="#f8a11b">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="{asset("fonts/montserrat-latin.woff2", d)}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{asset("fonts/inter-latin.woff2", d)}" as="font" type="font/woff2" crossorigin>
 {(CONSENT_HEAD + tag_scripts()) if SHOW_CK else ""}
-<style>{CSS}</style>{ldj}</head><body>
+<style>{FONTCSS.replace("FONTDIR", asset("fonts", d).rstrip("/"))}{CSS}</style>{ldj}</head><body>
 {header(d, active)}<main id="main">{body}</main>{footer(d)}
 {cookie_banner(d) if SHOW_CK else ""}{IMGJS}{SCRIPT.replace("PREVIEW", "true" if PREVIEW else "false").replace("DONE", json.dumps(DONE_HTML))}{CONSENT_JS if SHOW_CK else ""}
 </body></html>'''
     fp = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
-    open(fp, "w").write(doc)
+    open(fp, "w").write(add_srcset(doc))
 
 def blocks_html(blocks, d, mid):
     out, i = [], 0
@@ -373,7 +398,7 @@ def service_like(slug, p, active="services"):
     crumbs = f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{href("", d)}">Home</a> / <a href="{href(parent[1], d)}">{parent[0]}</a></nav>'
     body = photo_hero(p["title"], p["sub"], d, p["img"], p["alt"], crumbs)
     if True:
-        body = body.replace('<section class="whero', '<section class="whero sv-usp', 1) + ufeat()
+        body = body.replace('<section class="whero', '<section class="whero sv-usp', 1) + ufeat(UFEAT_SAFE if slug.startswith("safe-installations") else None)
     side = (f'<aside class="sside"><div class="scard"><p class="sct">{html.escape(p["mid"] or "Need a locksmith?")}</p>'
             f'<p>Local, DBS checked and fully insured. Speak directly to the locksmith.</p>'
             f'<div class="sbtns">{call_btn()}{quote_btn(d)}</div>'
@@ -685,7 +710,7 @@ def why_strip(d):
         for ic, a, b in WHY_STRIP) + '</div></div></section>')
 
 def review_strip(d):
-    stars = '<span class="rstars" aria-label="5 out of 5 stars">' + STAR * 5 + "</span>"
+    stars = '<span class="rstars" role="img" aria-label="5 out of 5 stars">' + STAR * 5 + "</span>"
     return (f'<section class="rstrip"><div class="wrap"><div class="rsin">{stars}<p><strong>Rated by local customers on Google.</strong> '
             f'<span class="rsq">&ldquo;Prompt, polite and efficient, did the job with no mess at all and gave extremely good advice.&rdquo; Clare C.</span></p>'
             f'<a href="#reviews">Read our reviews &rarr;</a></div></div></section>')
@@ -695,9 +720,11 @@ UFEAT = [('<path d="M16 6.5A4 4 0 0 0 8.5 8.5V20H17M6 13h8"/>', "No call&#8209;o
          ('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', "35+ years&#x27; experience", "Local and family-run. You speak to us, never a call centre."),
          ('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>', "Repair before replace", "Honest advice and a clear price before any work starts.")]
 
-def ufeat():
+UFEAT_SAFE = UFEAT[:3] + [('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/>', "Free site survey", "We check where the safe will go and recommend the right safe and fixings.")]
+
+def ufeat(items=None):
     return ('<section class="ufeat"><div class="wrap"><h2 class="sr">Why choose us</h2><ul>' + "".join(
-        f'<li><span class="ufic">{_sv(p)}</span><div><h3>{a}</h3><p>{b}</p></div></li>' for p, a, b in UFEAT) + '</ul></div></section>')
+        f'<li><span class="ufic">{_sv(p)}</span><div><h3>{a}</h3><p>{b}</p></div></li>' for p, a, b in (items or UFEAT)) + '</ul></div></section>')
 
 home = wide_hero(d, bgimg="about-fitting.jpg")
 home += ufeat()
@@ -962,5 +989,35 @@ urls = ["", "services/", "about/", "locations/", "contact/", "tips-and-advice/",
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-15</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-open(os.path.join(OUT, "_redirects"), "w").write("/home  /  301\n/home/  /  301\n")
+open(os.path.join(OUT, "_headers"), "w").write("/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/images/*\n  Cache-Control: public, max-age=2592000\n/assets/*\n  Cache-Control: public, max-age=2592000\n")
+# Redirects for old or guessed addresses (16 Dec: Netlify showed 404s like /cirencester/, /swindon/lockouts, /chippenham/safes/).
+# Netlify only applies these when no real page exists at that address, so real pages are never redirected.
+SVC_ALIAS = {"lockouts": "locked-out", "lockout": "locked-out", "locked-out": "locked-out", "emergency-locksmith": "locked-out",
+    "safes": None, "safe": None, "safe-installation": None, "safe-installations": None, "safe-opening": "safe-opening", "safe-openings": "safe-opening",
+    "upvc": "upvc-lock-repair", "upvc-locks": "upvc-lock-repair", "upvc-lock-repair": "upvc-lock-repair", "upvc-door-repair": "upvc-lock-repair",
+    "lock-replacement": "door-lock-replacement", "lock-change": "door-lock-replacement", "lock-changes": "door-lock-replacement", "door-lock-replacement": "door-lock-replacement",
+    "burglary-repairs": "burglary-repairs", "burglary-repair": "burglary-repairs", "digital-door-locks": "digital-door-locks", "smart-locks": "digital-door-locks",
+    "garage-door-lock-repair": "garage-door-lock-repair", "garage-locks": "garage-door-lock-repair", "garage-doors": "garage-door-lock-repair",
+    "broken-key-extraction": "broken-key-extraction", "key-extraction": "broken-key-extraction", "lost-keys": "lost-keys", "lost-or-stolen-keys": "lost-keys",
+    "key-safe-installation": "key-safe-installation", "key-safes": "key-safe-installation", "key-safe": "key-safe-installation",
+    "master-keyed-systems": "master-keyed-systems", "master-key-systems": "master-keyed-systems", "services": None}
+rd = ["/home  /  301", "/home/  /  301"]
+for a, t in SVC_ALIAS.items():
+    if t and a != t: rd += [f"/{a}  /{t}/  301", f"/{a}/  /{t}/  301"]
+rd += ["/safes  /safe-installations/  301", "/safes/  /safe-installations/  301", "/safe  /safe-installations/  301",
+       "/blog  /tips-and-advice/  301", "/blog/*  /tips-and-advice/  301", "/tips-and-advice/*  /tips-and-advice/  301",
+       "/heading-off-*  /tips-and-advice/  301", "/areas  /locations/  301", "/areas/*  /locations/  301", "/locations/*  /locations/  301",
+       "/services/*  /services/  301", "/contact-us  /contact/  301", "/about-us  /about/  301"]
+for slug in TOWN:
+    town = slug[:-len("-locksmith")]
+    tp = f"/{slug}/"
+    safe = f"/safe-installations-{town}/" if os.path.exists(os.path.join(OUT, f"safe-installations-{town}", "index.html")) else "/safe-installations/"
+    names = {town, town.title(), town.replace("-", "")}
+    for n in sorted(names):
+        rd += [f"/{n}  {tp}  301", f"/{n}/  {tp}  301", f"/locksmith-{n}  {tp}  301", f"/locksmith-{n}/  {tp}  301", f"/{n}-locksmiths  {tp}  301", f"/{n}-locksmiths/  {tp}  301"]
+    for a, t in SVC_ALIAS.items():
+        dest = safe if t is None and a.startswith("safe") else (f"/{t}/" if t else tp)
+        rd += [f"/{town}/{a}  {dest}  301", f"/{town}/{a}/  {dest}  301"]
+    rd += [f"/{town}/*  {tp}  301", f"/{slug}/*  {tp}  301"]
+open(os.path.join(OUT, "_redirects"), "w").write("\n".join(rd) + "\n")
 print(len(urls), "pages")
