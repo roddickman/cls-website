@@ -365,7 +365,7 @@ SEO_TITLES = {
     "key-safe-installation": "Key Safe Installation in the Cotswolds",
     "burglary-repairs": "Burglary Repairs & Lock Changes",
     "broken-key-extraction": "Broken Key Extraction & Removal",
-    "safe-installations": "Safe Installation, Cotswolds",
+    "safe-installations": "Safe Installation in Swindon & the Cotswolds",
     "safe-opening": "Safe Opening Services, Cotswolds",
     "lost-keys": "Lost Keys? Lock Changes & Rekeying",
     "upvc-lock-repair": "uPVC Door Lock Repair, Cotswolds",
@@ -912,8 +912,8 @@ def job_svc(j, x):
 
 def job_link(t, j, x, d):
     k = job_svc(j, x)
-    if k == "safe-installations" and t.get("extra"):
-        return f'<a class="tjl" href="{href(t["extra"], d)}">Safe installation in {t["town"]} &rarr;</a>'
+    if k == "safe-installations":
+        return f'<a class="tjl" href="{href("safe-installations", d)}">Safe installation in {t["town"]} &rarr;</a>'
     return f'<a class="tjl" href="{href(k, d)}">{SVC[k][1]} &rarr;</a>'
 
 def town_text(t, d):
@@ -1001,7 +1001,7 @@ SVC_ALIAS = {"lockouts": "locked-out", "lockout": "locked-out", "locked-out": "l
     "broken-key-extraction": "broken-key-extraction", "key-extraction": "broken-key-extraction", "lost-keys": "lost-keys", "lost-or-stolen-keys": "lost-keys",
     "key-safe-installation": "key-safe-installation", "key-safes": "key-safe-installation", "key-safe": "key-safe-installation",
     "master-keyed-systems": "master-keyed-systems", "master-key-systems": "master-keyed-systems", "services": None}
-rd = ["/home  /  301", "/home/  /  301"]
+rd = ["/home  /  301", "/home/  /  301", "/safe-installations-cirencester  /safe-installations/  301", "/safe-installations-cirencester/  /safe-installations/  301", "/safe-installations-swindon  /safe-installations/  301", "/safe-installations-swindon/  /safe-installations/  301"]
 for a, t in SVC_ALIAS.items():
     if t and a != t: rd += [f"/{a}  /{t}/  301", f"/{a}/  /{t}/  301"]
 rd += ["/safes  /safe-installations/  301", "/safes/  /safe-installations/  301", "/safe  /safe-installations/  301",

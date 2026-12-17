@@ -198,13 +198,22 @@ SERVICE_PAGES = {
     blocks=[
         ("h2", "Your trusted experts for secure safe installations throughout the Cotswolds"),
         ("p", "We install safes for homeowners, businesses, landlords and commercial properties across the Cotswolds and the surrounding counties of Gloucestershire, Wiltshire and Oxfordshire. Whether it's cash, jewellery, documents, firearms or business records, we'll help you keep it secure."),
-        ("p", "We fit safes in homes and businesses right across the Cotswolds, from [Cirencester](safe-installations-cirencester) and Tetbury to Burford and Witney, as well as in [Swindon](safe-installations-swindon) and the surrounding Wiltshire towns. See the [areas we cover](locations)."),
+        ("p", "We fit safes in homes and businesses right across the Cotswolds, from [Cirencester](cirencester-locksmith) and Tetbury to Burford and Witney, as well as in [Swindon](swindon-locksmith) and the surrounding Wiltshire towns. See the [areas we cover](locations)."),
         ("mid", ""),
         ("h2", "Professional safe installations tailored to your property"),
         ("p", "Choosing a safe is about more than size or model. Your property, your insurance requirements and your security concerns all affect the right type of safe, how it's fitted and where it goes."),
         ("list", "SAFE_LIST"),
         ("p", "Many insurers set specific security ratings or installation standards for valuables, cash, firearms or documents. We'll guide you to suitable options and make sure the installation meets both your security needs and your insurer's requirements."),
         ("p", "Even a high-quality safe is weakened by poor fitting or a bad location. Before recommending anything, we assess the structure of the property, access, the size of the safe and how you'll use it."),
+        ("h2", "Safes for every kind of property"),
+        ("list", [
+            ("Period and stone homes", "Many Cotswold homes are stone-built with older floors. We plan the position and fixing carefully so the safe is secure without unnecessary damage to older walls and floors."),
+            ("Newer homes", "Newer homes usually have concrete floors, which makes anchoring a safe straightforward and very secure."),
+            ("Holiday lets and second homes", "Safes for owners' valuables and documents, plus [key safes](key-safe-installation) for guest check-in so you don't need to be there to hand over keys."),
+            ("Shops, offices and landlords", "Cash and deposit safes for shops and offices, graded to suit your takings and insurance, and safes for keys and documents in rental properties."),
+        ]),
+        ("h2", "Where we fit safes"),
+        ("p", "We install safes in homes and businesses across [Swindon](swindon-locksmith), [Cirencester](cirencester-locksmith), [Chippenham](chippenham-locksmith), [Witney](witney-locksmith), [Marlborough](marlborough-locksmith), [Tetbury](tetbury-locksmith), [Burford](burford-locksmith) and [Malmesbury](malmesbury-locksmith), along with the villages around them. We also cover Royal Wootton Bassett, Calne, Wantage, Faringdon, Carterton, Highworth, Cricklade, Fairford and Lechlade. See all the [areas we cover](locations)."),
         ("p", "Local locksmith and safe services across the Cotswolds, backed by more than 35 years of experience."),
     ]),
 "safe-opening": dict(
@@ -377,46 +386,7 @@ def safe_list_local(region):
         ("Positioning advice", "Help choosing a practical, secure location in your property."),
     ]
 
-SAFE_LOCAL = {
-"safe-installations-swindon": dict(
-    title="Safe Installation Services in Swindon", sub="Home, business, fire-resistant and insurance-approved safes supplied and installed across Swindon and the surrounding Wiltshire area. We'll help you choose the right safe and fit it securely.",
-    meta="Safe installation in Swindon and Wiltshire: home, business, fire-resistant, wall and insurance-approved safes. Call 07403 390493.",
-    img="safe-installation.jpg", alt="A black Yale keypad safe fitted in a cabinet", mid="Need a safe installed?", end="Need a safe installed in Swindon?",
-    blocks=[
-        ("h2", "Safe installation across Swindon"),
-        ("p", "We supply and fit safes for homes, landlords, shops and offices across Swindon's SN1, SN2 and SN3 postcodes and the towns and villages around it. Whether it's jewellery and passports at home or the day's takings at a shop, we'll recommend the right safe and fit it so it can't be carried away."),
-        ("mid", ""),
-        ("h2", "Safes for Swindon homes and businesses"),
-        ("list", [
-            ("Older and newer homes", "Victorian terraces in Old Town and Rodbourne often have timber floors, so we look for a solid wall or fixing point. Newer homes in West and North Swindon usually have concrete floors that make anchoring straightforward."),
-            ("Shops and offices", "Cash and deposit safes for shops in the town centre and businesses on Swindon's business parks, sized to your takings and your insurer's limits."),
-            ("Landlords and letting agents", "Safes for keys, documents and valuables in rental properties and agency offices across the town."),
-            ("Insurance-approved safes", "If your insurer has asked for a graded safe, we'll match the grade to your cover and fit it the way they expect."),
-        ]),
-        ("p", "However good the safe, it's only as secure as its fitting. Before recommending anything we look at the structure of the room, the size of the safe, access and how you'll use it."),
-        ("h2", "Areas we cover around Swindon"),
-        ("p", "We fit safes across Swindon, including Old Town, West Swindon, North Swindon, Rodbourne, Covingham, Abbey Meads and Haydon Wick, and in nearby Wroughton, Highworth, Royal Wootton Bassett, Shrivenham and Cricklade. For lockouts and lock repairs, see our [Swindon locksmith](swindon-locksmith) page."),
-    ]),
-"safe-installations-cirencester": dict(
-    title="Safe Installations in Cirencester", sub="Home, business, fire-resistant and insurance-approved safes supplied and installed in Cirencester and across Gloucestershire. We'll help you choose the right safe and fit it securely.",
-    meta="Safe installation in Cirencester and Gloucestershire: home, business, fire-resistant, wall and insurance-approved safes. Call 07403 390493.",
-    img="safe-installation.jpg", alt="A black Yale keypad safe fitted in a cupboard", mid="Need a safe installed?", end="Need a safe installed in Cirencester?",
-    blocks=[
-        ("h2", "Safe installation in Cirencester and the surrounding Cotswolds"),
-        ("p", "We supply and fit safes for homes, holiday lets, shops and offices across Cirencester and the GL7 villages, from the town centre out to South Cerney, Kemble, Fairford and Tetbury. Whether you're protecting jewellery, documents or business cash, we'll help you choose the right safe and fit it securely."),
-        ("mid", ""),
-        ("h2", "Safes for Cirencester homes and businesses"),
-        ("list", [
-            ("Period and stone homes", "Many homes around the town centre are Cotswold stone. We plan the position and fixing carefully so the safe is secure without unnecessary damage to older walls and floors."),
-            ("Holiday lets and second homes", "Safes for owners' valuables and documents, plus [key safes](key-safe-installation) for guest check-in so you don't need to be there to hand over keys."),
-            ("Shops and businesses", "Cash and deposit safes for independent shops, cafés and offices in the town centre, graded to suit your takings and insurance."),
-            ("Village and rural homes", "Secure storage for valuables and important documents in the villages and farmhouses around Cirencester."),
-        ]),
-        ("p", "However good the safe, it's only as secure as its fitting. Before recommending anything we look at the structure of the room, the size of the safe, access and how you'll use it."),
-        ("h2", "Areas we cover around Cirencester"),
-        ("p", "We fit safes across Cirencester, including Stratton, Watermoor, Chesterton, Siddington and Kingshill Meadow, and in nearby South Cerney, Kemble, Fairford, Tetbury and Cricklade. For lockouts and lock repairs, see our [Cirencester locksmith](cirencester-locksmith) page."),
-    ]),
-}
+SAFE_LOCAL = {}  # merged into safe-installations (17 Dec); old addresses redirect there
 
 
 TOWN = {
@@ -427,7 +397,7 @@ TOWN = {
     about="We're a family-run locksmith that has served Cirencester and the wider Cotswolds for over three decades. You get honest advice, quality work and real care from first call to finished job, across the GL7 area including Cirencester, Stratton, Watermoor, Chesterton and Siddington.",
     coverage="Cirencester, South Cerney, Tetbury, Fairford, Kemble, Cricklade and nearby villages.",
     areas=["Cirencester", "Stratton", "Watermoor", "Chesterton", "Siddington", "South Cerney", "Tetbury", "Fairford", "Kemble", "Cricklade"],
-    postcodes="GL7", extra="safe-installations-cirencester"),
+    postcodes="GL7", extra=None),
 "swindon-locksmith": dict(
     local="Swindon's housing ranges from Victorian terraces in Old Town and Rodbourne to the newer estates of West and North Swindon. That means one day we're repairing a traditional mortice lock on a period front door, and the next we're fixing a uPVC multipoint mechanism or upgrading a euro cylinder to an anti-snap model. We also work for landlords, letting agents, shops and offices around the town centre and business parks.",
     town="Swindon", title="Emergency Locksmith Services in Swindon", sub="Emergency lockouts, broken locks, uPVC door repairs and security upgrades for homes and businesses across Swindon's SN1, SN2 and SN3 postcodes. You get an honest quote before any work starts, and there's no call-out charge.",
@@ -435,7 +405,7 @@ TOWN = {
     about="We're a family-run, independent locksmith. You get honest pricing with no hidden costs, a quote before any work starts, and a far more personal service than a national call centre. We cover Swindon's SN1, SN2 and SN3 postcodes and the surrounding Wiltshire villages.",
     coverage="Swindon, Old Town, West and North Swindon, Wroughton, Highworth, Royal Wootton Bassett and beyond.",
     areas=["Old Town", "West Swindon", "North Swindon", "Rodbourne", "Covingham", "Abbey Meads", "Haydon Wick", "Wroughton", "Highworth", "Royal Wootton Bassett", "Shrivenham", "Cricklade"],
-    postcodes="SN1, SN2, SN3", extra="safe-installations-swindon"),
+    postcodes="SN1, SN2, SN3", extra=None),
 "witney-locksmith": dict(
     local="Witney is a busy market town with older stone cottages around the centre and plenty of newer homes on developments like Madley Park. Many of the doors we see are uPVC or composite with multipoint locks and euro cylinders, which is why anti-snap cylinder upgrades and uPVC repairs are some of our most common jobs here. We also help businesses on the town's high street and industrial estates.",
     town="Witney", title="Local Locksmith Services in Witney", sub="Emergency lockouts, lock replacements, uPVC repairs and safes for homes and businesses in Witney, Carterton and West Oxfordshire. We're a family-run, DBS-checked locksmith with no call-out charge.",
